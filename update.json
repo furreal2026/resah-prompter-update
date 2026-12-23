@@ -1,10 +1,10 @@
 {
- "web": 16,
- "webNeedsApk": 18,
- "webSha256": "689f015ad823ef597acc6d04ac7f0a9bc1b5f1fffeb64a27a16d8d0462697da2",
- "webNote": "Tanda by Rian Muhamad di setiap halaman.",
- "apk": 19,
- "apkName": "3.6",
- "apkSha256": "b463ff01c5a4ba4a5db48ae32ff8e7ee8d2257ba5d20e89a0f03ec62faec4fdd",
- "apkNote": "Nama aplikasi jadi Ngonten Mudah."
+ "web": 17,
+ "webNeedsApk": 20,
+ "webSha256": "6ea57fc52737a24904f058ed3162351e1eb8bd50e7ca4044cdbde5195c49b68c",
+ "webNote": "Donasi lewat QRIS.",
+ "apk": 20,
+ "apkName": "3.7",
+ "apkSha256": "4071952d0e29bce4b70dcb546353b1601667872d2736b09f38df5f63e12bff39",
+ "apkNote": "Menu Donasi lewat QRIS udah aktif."
 }
