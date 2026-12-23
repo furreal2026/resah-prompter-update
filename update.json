@@ -1,10 +1,10 @@
 {
- "web": 14,
+ "web": 15,
  "webNeedsApk": 18,
- "webSha256": "1e8525231626bb9f9f6260b7ecbdeb3ab80b3185735ad9e30cbdbd0f1fc519b4",
- "webNote": "Foto profil dan edit langsung di hasil AI.",
- "apk": 18,
- "apkName": "3.5",
- "apkSha256": "25b962102d60446ca41fbe82974ad6b6dd447b8cb9b590d30fe35186b078ee58",
- "apkNote": "Foto profil acak, galeri, atau kamera. Hasil AI bisa diedit di tempat."
+ "webSha256": "a758a70e3a8d36afbd1b36f8ed5a57d8bc19403f6658b6f0d204a34aeee80054",
+ "webNote": "Nama baru: Ngonten Mudah.",
+ "apk": 19,
+ "apkName": "3.6",
+ "apkSha256": "742d82f1352e52ac90f3e0161eae2f447d778460b41419a10d9aaa639edda837",
+ "apkNote": "Nama aplikasi jadi Ngonten Mudah."
 }
