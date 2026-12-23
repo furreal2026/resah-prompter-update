@@ -1,10 +1,10 @@
 {
- "web": 13,
- "webNeedsApk": 17,
- "webSha256": "6d8fa9fd75d00256ec127da93b7144a14c9639055d42c49b0cc00e620baf1a96",
- "webNote": "Hot Topics TikTok, Instagram, dan Google.",
- "apk": 17,
- "apkName": "3.4",
- "apkSha256": "613e78ce56c1bb4fe2647e299bffde406fcf8087f0c4685348de7d1603134424",
- "apkNote": "Halaman kenalan dan Hot Topics."
+ "web": 14,
+ "webNeedsApk": 18,
+ "webSha256": "1e8525231626bb9f9f6260b7ecbdeb3ab80b3185735ad9e30cbdbd0f1fc519b4",
+ "webNote": "Foto profil dan edit langsung di hasil AI.",
+ "apk": 18,
+ "apkName": "3.5",
+ "apkSha256": "25b962102d60446ca41fbe82974ad6b6dd447b8cb9b590d30fe35186b078ee58",
+ "apkNote": "Foto profil acak, galeri, atau kamera. Hasil AI bisa diedit di tempat."
 }
