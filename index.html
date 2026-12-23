@@ -68,7 +68,7 @@ textarea{resize:none;field-sizing:content;display:block}
 .steps{display:inline-flex;gap:3px;margin-right:8px}.steps i{width:14px;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--act)}
 </style>
 <div class="rug">
- <div class="bar"><h1><img alt="" src="logo.png" width="38" height="38">Ngonten Mudah</h1><button id="avaB" class="ava" aria-label="Profil lu"></button><button id="setBtn" aria-label="Setelan"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14h20M36 14h4M8 34h4M20 34h20"/><circle cx="32" cy="14" r="4"/><circle cx="16" cy="34" r="4"/></svg></button></div>
+ <div class="bar"><h1><img alt="" src="logo.png" width="38" height="38"><span>Ngonten Mudah</span></h1><button id="avaB" class="ava" aria-label="Profil lu"></button><button id="setBtn" aria-label="Setelan"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14h20M36 14h4M8 34h4M20 34h20"/><circle cx="32" cy="14" r="4"/><circle cx="16" cy="34" r="4"/></svg></button></div>
  <p class="ask" id="hai">Mau ngonten apa hari ini?</p>
  <div class="tiles">
   <button id="own" disabled><svg class="stk" viewBox="0 0 96 96" aria-hidden="true"><g transform="rotate(38 48 48)"><rect x="29" y="4" width="38" height="88" rx="12" fill="#fff"/><path d="M34 26h28v40L48 87 34 66z" fill="#ffd9a8"/><path d="M34 26h28v38H34z" fill="#8e63ff"/><path d="M34 9h28v11H34z" fill="#ff4f86"/><path d="M34 20h28v6H34z" fill="#e6dcfa"/><path d="M43 79l5 8 5-8z" fill="#17131f"/></g><g transform="rotate(0 48 48)"><g transform="translate(50 44) scale(0.62)"><ellipse cx="-9" cy="-4" rx="3" ry="4.500" fill="#17131f"/><ellipse cx="9" cy="-4" rx="3" ry="4.500" fill="#17131f"/><path d="M-8 6c4 7 12 7 16 0" fill="none" stroke="#17131f" stroke-width="3.200" stroke-linecap="round"/><circle cx="-16" cy="5" r="3.500" fill="#ff4f86" opacity=".55"/><circle cx="16" cy="5" r="3.500" fill="#ff4f86" opacity=".55"/></g></g></svg><span>Naskah sendiri</span></button>
@@ -243,6 +243,10 @@ dialog{border-radius:32px}dialog h2{font-size:20px;line-height:1.2}#out,#jadiT{b
 .rug .bar #avaB{width:44px;height:44px;border:3px solid #fff;flex:none;margin-left:auto}
 #meF{display:flex;align-items:center;gap:16px;margin-top:14px!important;margin-bottom:6px!important}#meA{width:116px;height:116px;border:5px solid #fff;flex:none}#meF>div:last-child{display:flex;flex-wrap:wrap;gap:8px}#meF button{border:0;min-height:46px;padding:8px 14px}
 #outE{background:#fff;border-color:var(--pop);font-size:17px;line-height:1.6;max-height:42dvh;min-height:180px;overflow:auto}#aiD.solo #outE{max-height:50dvh}#outN{display:block;margin:8px 0 0;background:var(--lime);max-width:100%;overflow-wrap:anywhere}#outN[hidden]{display:none}#out{cursor:text}
+/* tanda pembuat di setiap tampilan */
+dialog h2::after,.rug h1 span::after,.top::after,#none h2::after,.ctl::after{content:"by Rian Muhamad";display:block;font:600 12px/1.4 Jakarta,sans-serif;letter-spacing:0;color:var(--dim);margin-top:2px}
+.rug h1 span::after{color:#43375e}#meD h2::after,#pickD h2::after,#hotD h2::after{color:#43375e}
+.top{flex-wrap:wrap;row-gap:2px}.top::after{flex-basis:100%;margin:0 0 0 4px}.ctl::after{flex-basis:100%;text-align:center;color:#ffffffa6}
 </style>
 <dialog id="aiD" aria-labelledby="aiT"><h2 id="aiT">Minta AI</h2><button id="aiAI" class="gt own"></button>
   <textarea id="ask" class="own" rows="2" aria-label="Mau diapain naskahnya" placeholder="Mau diapain? Misalnya: perpendek, atau ganti latarnya jadi rental PS"></textarea>

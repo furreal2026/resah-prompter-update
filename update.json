@@ -1,10 +1,10 @@
 {
- "web": 15,
+ "web": 16,
  "webNeedsApk": 18,
- "webSha256": "a758a70e3a8d36afbd1b36f8ed5a57d8bc19403f6658b6f0d204a34aeee80054",
- "webNote": "Nama baru: Ngonten Mudah.",
+ "webSha256": "689f015ad823ef597acc6d04ac7f0a9bc1b5f1fffeb64a27a16d8d0462697da2",
+ "webNote": "Tanda by Rian Muhamad di setiap halaman.",
  "apk": 19,
  "apkName": "3.6",
- "apkSha256": "742d82f1352e52ac90f3e0161eae2f447d778460b41419a10d9aaa639edda837",
+ "apkSha256": "b463ff01c5a4ba4a5db48ae32ff8e7ee8d2257ba5d20e89a0f03ec62faec4fdd",
  "apkNote": "Nama aplikasi jadi Ngonten Mudah."
 }
