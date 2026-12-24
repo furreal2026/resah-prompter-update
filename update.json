@@ -1,10 +1,10 @@
 {
- "web": 23,
+ "web": 24,
  "webNeedsApk": 20,
- "webSha256": "6dff419a5e0f46784908dd4e1973eba364699c5f0bac6690fabd44728aa629e8",
- "webNote": "Tulisan pembaruan lebih jelas setelah dipindai Google Play",
- "apk": 24,
- "apkName": "4.1",
- "apkSha256": "ab43ec083d878ae9b2cee18690d10aaec6d0e5e97a20016d8461db4ad7fe327e",
- "apkNote": "Pengingat target lewat notifikasi, cadangkan dan pulihkan naskah, Hot Topics jadi naskah, mode syuting Sinematik"
+ "webSha256": "cf32a03e8e57473394a9bf035c9536ad0a28f165fd796de2d236d5a160d33b8c",
+ "webNote": "Tempel naskah dari luar, tutorial singkat, naskah AI lebih bervariasi",
+ "apk": 25,
+ "apkName": "4.2",
+ "apkSha256": "93df734137f1d0c8d86877dca8e5820d794c1dda97db1b78995d2c01c1f790ff",
+ "apkNote": "Target video sehari dan seminggu, jam upload dengan pengingat, tempel naskah dari luar, tutorial singkat, naskah AI lebih bervariasi"
 }
