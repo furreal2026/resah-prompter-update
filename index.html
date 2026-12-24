@@ -444,14 +444,27 @@ const panjang=(s,j)=>{const m=muat(s,j);return j==='sinema'
  ?`\nDURASI VIDEO: ${waktu(s)}. Buat ${m.adegan} adegan. Jumlah detik semua adegan harus tepat ${s}. Total narasi sekitar ${m.kata} kata. Narasi tiap adegan harus muat di detiknya, paling banyak ${Math.max(1,Math.floor(wpm/60))} kata per detik. Sisakan ${m.adegan>8?'dua atau tiga':'satu'} adegan tanpa narasi.`
  :`\nDURASI: ${waktu(s)}. Kreator bicara ${wpm} kata per menit, jadi naskahnya harus ${m.kata} kata. Boleh meleset paling banyak ${Math.max(5,Math.round(m.kata*.07))} kata.${m.kata>140?` Supaya sampai, bagi jadi sekitar ${Math.round(m.kata/45)} paragraf, tiap paragraf sekitar 45 kata. Isi panjangnya dengan kejadian, dialog, dan momen baru, bukan mengulang kalimat.`:''} Abaikan aturan panjang lain yang ditulis di atas.`};
 const BENTUK=j=>j==='sinema'?`\n\nJawab hanya dengan daftar adegannya, persis bentuk ini, dengan satu baris kosong antar adegan:\nADEGAN 1 (5 detik)\nGambar: apa yang direkam, jaraknya, dan cahayanya\nSuara: suara asli di tempat itu, atau musik yang pas\nNarasi: kalimat yang diucapkan\n\nKalau adegannya tanpa narasi, tulis Narasi: -\nHook jadi narasi adegan 1. Tanpa judul, markdown, atau komentar.`:'\n\nJawab hanya dengan naskah lengkapnya: teks polos, paragraf pendek dipisah baris kosong, tanpa judul, label, markdown, atau komentar.';
-/* rapikan jawaban per adegan, lalu pas-kan detiknya ke durasi yang diminta */
-const rapiAdegan=(t,s)=>{t=t.replace(/^[ \t]*[-*•#]*[ \t]*(?=(?:adegan\s*\d|gambar\s*:|suara\s*:|narasi\s*:))/gim,'').replace(/^adegan\s*(\d+)[^\n(]*\(\s*(\d+)[^)\n]*\)[^\n]*/gim,'ADEGAN $1 ($2 detik)').replace(/^(gambar|suara|narasi)\s*:/gim,x=>x[0].toUpperCase()+x.slice(1).toLowerCase().replace(/\s*:/,':'));
- t=t.replace(/^(Narasi:)[ \t]*["“]([^"”\n]*)["”][ \t]*$/gm,'$1 $2');
- const b=adegan(t);if(!s||!b.length||!SIN.test(t))return t;
- const min=b.map(x=>Math.max(2,Math.ceil(ucap(words(lisan(x)===x?'':lisan(x)))))),d=b.map(lama),tot=d.reduce((x,y)=>x+y,0);
- let n=d.map((x,i)=>Math.max(min[i],Math.round(x*s/tot))),sisa=s-n.reduce((x,y)=>x+y,0);
- for(let g=0;sisa&&g<2000;g++){const i=g%n.length;if(sisa>0){n[i]++;sisa--}else if(n[i]>min[i]){n[i]--;sisa++}}
- return b.map((x,i)=>x.trim().replace(/^adegan\s*\d+[^\n]*/i,`ADEGAN ${i+1} (${n[i]} detik)`)).join('\n\n')};
+/* AI dan hasil salinan bentuknya macam-macam: satu baris panjang, label lain, rentang detik. Samakan bentuknya TANPA membuang isi. */
+const LAB={gambar:'Gambar',visual:'Gambar',shot:'Gambar',suara:'Suara',audio:'Suara',sfx:'Suara',musik:'Suara',narasi:'Narasi',narator:'Narasi',narration:'Narasi',voiceover:'Narasi',vo:'Narasi'},LABR='gambar|visual|shot|suara|audio|sfx|musik|narasi|narator|narration|voice[ -]?over|vo';
+const perAdegan=t=>/(?:adegan|scene)\s*\d/i.test(t)&&new RegExp(`(?:^|[^a-z])(?:${LABR})\\s*(?:\\([^)\\n]*\\)\\s*)?:`,'i').test(t);
+const detik=x=>{const n=[...x.matchAll(/(?:(\d+):)?(\d+)/g)].map(m=>(+m[1]||0)*60+ +m[2]);return n.length>1&&n[1]>n[0]?n[1]-n[0]:n[0]||0};
+const bentuk=t=>{if(!perAdegan(t))return t;
+ t=t.replace(/\*\*|__/g,'').replace(/^[ \t]*[-*•#>]+[ \t]*(?=\S)/gm,'');
+ t=t.replace(/(^|[\n.!?")\]-][ \t]*)(?:adegan|scene)[ \t]*(\d+)(?=[ \t]*(?:[:.([\-–]|\d|\n|$))/gi,(m,a,n)=>a.replace(/[ \t]+$/,'')+(a&&!a.endsWith('\n')?'\n\n':'')+'ADEGAN '+n);
+ t=t.replace(new RegExp(`(^|[ \\t]|\\n)(${LABR})[ \\t]*(\\([^)\\n]*\\))?[ \\t]*:[ \\t]*`,'gi'),(m,a,l,k,p,q)=>{const awal=!a||a==='\n';if(!awal&&l[0]===l[0].toLowerCase())return m;return (a==='\n'?'\n':awal?'':'\n')+LAB[l.toLowerCase().replace(/[ -]/g,'')]+': '});
+ t=t.replace(/^(ADEGAN \d+[^\n]*?)\[([^\]\n]*\d[^\]\n]*)\]/gm,'$1($2)').replace(/^(ADEGAN \d+)[ \t:.]*\n+[ \t]*(?:durasi[ \t]*:[ \t]*)?[(\[]?[ \t]*(\d+[ \t]*detik)[ \t]*[)\]]?[ \t]*(?=\n)/gim,'$1 ($2)');
+ /* judul adegan: ambil detiknya, sisa tulisannya tetap disimpan */
+ t=t.replace(/^(ADEGAN \d+)[ \t]*(?:[:.\-–][ \t]*)?([^\n]*)$/gm,(m,h,x)=>{const k=x.match(/\(?[ \t]*((?:\d+:)?\d+(?:[ \t]*(?:-|–|sampai)[ \t]*(?:\d+:)?\d+)?)[ \t]*(?:detik|dtk|s|sec|seconds)?[ \t]*\)?/i),ada=k&&(/detik|dtk|sec|s\b|:\d\d/i.test(k[0])||/^\(.*\)$/.test(k[0].trim())),r=(ada?x.replace(k[0],' '):x).replace(/^[ \t:.\-–]+|[ \t:\-–]+$/g,'').replace(/ {2,}/g,' ');return h+(ada&&detik(k[1])?` (${detik(k[1])} detik)`:'')+(r?' '+r:'')});
+ t=t.replace(/^(Narasi:)[ \t]*["“]([^"”\n]*)["”][ \t]*$/gm,'$1 $2').replace(/^(Gambar|Suara|Narasi):[ \t]*$\n+(?!(?:ADEGAN \d|Gambar:|Suara:|Narasi:))(?=\S)/gm,'$1: ').replace(/\n+(?=(?:Gambar|Suara|Narasi):)/g,'\n').replace(/\n*(?=^ADEGAN \d)/gm,'\n\n').replace(/\n{3,}/g,'\n\n');return t.trim()};
+const huruf=t=>(t.match(/\p{L}/gu)||[]).length;
+/* pas-kan detiknya ke durasi yang diminta; kalau isinya sampai berkurang, pakai teks aslinya */
+const rapiAdegan=(asli,s)=>{const t=bentuk(asli),b=adegan(t);let o=t;
+ if(s&&b.length&&SIN.test(t)){const ada=b.map(x=>SIN.test(x)?words(lisan(x)):0),min=ada.map(n=>Math.max(2,Math.ceil(ucap(n)))),d=b.map(lama),tot=d.reduce((x,y)=>x+y,0);
+  let n=d.map((x,i)=>Math.max(min[i],Math.round(x*s/tot))),sisa=s-n.reduce((x,y)=>x+y,0);
+  for(let g=0;sisa&&g<2000;g++){const i=g%n.length;if(sisa>0){n[i]++;sisa--}else if(n[i]>min[i]){n[i]--;sisa++}}
+  const pre=t.slice(0,t.search(/^adegan\s*\d+/im)).trim();
+  o=(pre&&huruf(pre)>60?pre+'\n\n':'')+b.map((x,i)=>x.trim().replace(/^adegan\s*\d+(?:[ \t]*\(\d+ detik\))?/i,`ADEGAN ${i+1} (${n[i]} detik)`)).join('\n\n')}
+ return huruf(o)<huruf(asli)*.8?asli:o};
 /* seberapa jauh dari durasi yang diminta, 0 = pas */
 const meleset=(t,s)=>Math.abs(secs(t)-s)/s;
 
@@ -498,6 +511,7 @@ $('wpm').oninput=e=>{wpm=+e.target.value;LS.set('wpm',wpm);meter();list()};
 const withVer=d=>d.isi.trim()&&d.versi?.[0]?.isi!==d.isi?[{t:Date.now(),isi:d.isi},...(d.versi||[])].slice(0,20):d.versi||[];
 function vers(){const v=docs[cur].versi||[];$('vers').innerHTML=v.map((x,i)=>`<div class="ver"><span><b>${esc(new Date(x.t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</b><br><span class="dim">${words(x.isi)} kata. ${esc(x.isi.slice(0,90))}</span></span><button data-v="${i}">Pulihkan</button></div>`).join('')}
 function swap(isi,p={}){const id=cur,d=docs[id],old={isi:d.isi,status:d.status,karangan:!!d.karangan};edit(id,{versi:withVer(d),isi,...p},1);show(true);list();toast('Naskah diganti.','Urungkan',()=>{edit(id,old,1);if(cur===id)show(true);list()})}
+$('isi').addEventListener('input',x=>{const e=$('isi');if(x.inputType!=='insertFromPaste'&&!(x.data?.length>40)||!perAdegan(e.value))return;const t=bentuk(e.value);if(t!==e.value){e.value=t;e.dispatchEvent(new Event('input'))}});
 $('vers').onclick=e=>{const b=e.target.closest('button');if(b)swap(docs[cur].versi[b.dataset.v].isi)};
 $('keep').onclick=()=>{const d=docs[cur],v=withVer(d);if(v===d.versi||v.length===0)return toast('Belum ada perubahan sejak versi terakhir.');edit(cur,{versi:v},1);vers();toast('Versi disimpan.')};
 
@@ -674,7 +688,7 @@ async function run(a,txt){ctl?.abort();const c=ctl=new AbortController();last=[a
   else{const r=await sample(base+(a==='custom'?(words(d.isi)<25?'Tulis satu naskah lengkap, pertahankan kalimat pembuka yang udah ada. Permintaan kreator: '+txt:'Ubah naskah sesuai permintaan kreator: '+txt):a==='tulis'&&!d.isi.trim()?'Tulis satu naskah lengkap dengan tema di JUDUL. Buka dengan salah satu gaya hook ini: '+J(jkNow()).h.map(x=>'"'+U(x)+'"').join(', ')+'.':a==='durasi'?pasin(txt):ACT[a][1])+(a==='durasi'?'':(baru?panjang(T,jn):'')+BENTUK(jn)),{signal:c.signal,cache:false,onText:({text})=>{if(c===ctl)out.textContent=text}});if(c!==ctl)return;res=rapi(r.text.trim());out.textContent=res;
    /* AI sering salah hitung kata: kalau jauh dari durasi, minta dirapikan sekali lagi */
    if((baru||a==='durasi')&&res&&__ai.direct()&&meleset(res,T)>.15&&secs(res)>5){$('outS').textContent=`Baru ${waktu(secs(res))}, lagi dipas-in ke ${waktu(T)}…`;try{const q=await sample(ctx()+`\nJUDUL: ${d.judul}\nNASKAH SEKARANG:\n${res}\n\nTUGAS: `+pasin(res),{signal:c.signal,cache:false}),b=rapi(q.text.trim());if(c!==ctl)return;if(b&&meleset(b,T)<meleset(res,T))res=b}catch(e){if(c!==ctl)return}out.textContent=res}
-   $('outS').textContent=res?ringkas(res)+(baru||a==='durasi'?`. Target ${waktu(T)}.`:'.'):'';$('outD').hidden=!res||cur!==id;$('use').hidden=$('outB').hidden=!res||cur!==id}}
+   $('outS').textContent=!res?'':sin&&!SIN.test(res)?'Bagian Narasi nggak ketemu. Cek hasilnya, atau salin ulang seluruh jawabannya.':ringkas(res)+(baru||a==='durasi'?`. Target ${waktu(T)}.`:'.');$('outD').hidden=!res||cur!==id;$('use').hidden=$('outB').hidden=!res||cur!==id}}
  catch(e){if(c!==ctl)return;out.textContent=c.signal.aborted?'Dihentikan.':oops(e)}
  $('stop').hidden=true;$('again').hidden=false}
 const SIKU=/\[[^\]\n]+\]/;
