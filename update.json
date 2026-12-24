@@ -1,10 +1,10 @@
 {
- "web": 22,
+ "web": 23,
  "webNeedsApk": 20,
- "webSha256": "c6909c6f4ce73602bd487bd5bf30ffd2c4aae3cc01c95db990512f26f61b163f",
- "webNote": "Target ngonten mingguan, Hot Topics bisa jadi naskah, mode syuting per adegan",
+ "webSha256": "6dff419a5e0f46784908dd4e1973eba364699c5f0bac6690fabd44728aa629e8",
+ "webNote": "Tulisan pembaruan lebih jelas setelah dipindai Google Play",
  "apk": 24,
  "apkName": "4.1",
- "apkSha256": "49bceaf8b6ff7341eda1a1649a503c1b13b71a75539bf0fef68076cb7e5367e5",
+ "apkSha256": "ab43ec083d878ae9b2cee18690d10aaec6d0e5e97a20016d8461db4ad7fe327e",
  "apkNote": "Pengingat target lewat notifikasi, cadangkan dan pulihkan naskah, Hot Topics jadi naskah, mode syuting Sinematik"
 }

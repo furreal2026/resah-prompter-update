@@ -992,8 +992,9 @@ addEventListener('visibilitychange',()=>{if(!document.hidden){wpm=Droid.wpm();LS
 let lastChk=0,tunda=false;const muat2=()=>{if(tunda&&idle()&&!pendAda()){tunda=false;Droid.reload()}},pendAda=()=>Object.keys(pend).length>0;setInterval(muat2,2000);const chk=m=>{lastChk=Date.now();Droid.check(m)},idle=()=>!cur&&!document.querySelector('dialog[open]')&&$('tele').hidden;
 const cekManual=()=>{toast('Mengecek pembaruan…');chk(true)};tarik(document.querySelector('aside'),$('upP'),()=>scrollY<=0&&document.querySelector('aside').scrollTop<=0&&!cur&&!document.querySelector('dialog[open]'),cekManual,'cek pembaruan');
 $('updC').onclick=()=>{$('setD').close();toast('Mengecek pembaruan…');chk(true)};$('updG').onclick=()=>{if(cur)flush(cur);Droid.install()};
+let verB='';/* Pindai Google Play bisa bikin HP melapor batal: tawarkan lagi, jangan bilang dibatalkan */
 window.__upd=(s,t,m)=>{const bar=(x,b)=>{$('updT').textContent=x;$('updG').hidden=!b;$('updB').hidden=false;$('setBtn').classList.add('baru')};if(s==='latest'){$('updB').hidden=true;$('setBtn').classList.remove('baru')}
- if(s==='apk')bar('Ada versi baru. '+t,true);else if(s==='busy')bar(t,false);else if(s==='fail')bar(t,true);
+ if(s==='apk'){verB=(t.match(/^Versi ([\d.]*\d)/)||[])[1]||'';bar('Ada versi baru. '+t,true)}else if(s==='busy')bar(t,false);else if(s==='fail')bar(/dibatalkan/.test(t)?'Update aplikasi'+(verB?' ke '+verB:''):t,true);
  else if(s==='web'){if(idle())Droid.reload();else tunda=true,toast('Pembaruan tampilan udah siap.','Muat sekarang',()=>{if(cur)flush(cur);Droid.reload()})}
  else if(m)toast({latest:'Aplikasi lu udah versi terbaru.',none:'Tempat pembaruannya belum aktif.',invalid:'Pembaruannya nggak lolos pemeriksaan keamanan, jadi nggak dipasang.',offline:'Nggak bisa ngecek pembaruan. Cek internet lu.'}[s]||'Gagal ngecek pembaruan.')};
 window.__up=()=>{$('ver').textContent='Versi '+Droid.version();const n=Droid.ready();if(n)toast('Tampilan diperbarui. '+n);chk(false)};
