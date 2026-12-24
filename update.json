@@ -1,10 +1,10 @@
 {
- "web": 21,
+ "web": 22,
  "webNeedsApk": 20,
- "webSha256": "9a95ab47e36a374d1dd5f030527fda1f30c971dfe6e7fc0c6353a27c29b5d975",
- "webNote": "Judul beda dari caption, hook bervariasi, dan salinan ChatGPT lebih rapi.",
- "apk": 23,
- "apkName": "4.0",
- "apkSha256": "15b0fd36e5161c8301fea46c1a122ab8bc07a138519dd3b7fed085725041c9bc",
- "apkNote": "Tombol rekam suara lebih gampang ditemukan, hook bervariasi, dan judul beda dari caption."
+ "webSha256": "c6909c6f4ce73602bd487bd5bf30ffd2c4aae3cc01c95db990512f26f61b163f",
+ "webNote": "Target ngonten mingguan, Hot Topics bisa jadi naskah, mode syuting per adegan",
+ "apk": 24,
+ "apkName": "4.1",
+ "apkSha256": "49bceaf8b6ff7341eda1a1649a503c1b13b71a75539bf0fef68076cb7e5367e5",
+ "apkNote": "Pengingat target lewat notifikasi, cadangkan dan pulihkan naskah, Hot Topics jadi naskah, mode syuting Sinematik"
 }
