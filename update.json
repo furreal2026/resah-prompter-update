@@ -1,10 +1,10 @@
 {
- "web": 19,
+ "web": 20,
  "webNeedsApk": 20,
- "webSha256": "c6b287676674d93dd0a3930babad1637a274993e6687fb7e2feb371fef45b785",
- "webNote": "Hasil tempel Sinematik dari ChatGPT sekarang utuh.",
- "apk": 21,
- "apkName": "3.8",
- "apkSha256": "ba3bc8507ca4d286b699d9bff7438cb92b6fc44799dec4b933fbb5921cfc2504",
- "apkNote": "Naskah Sinematik per adegan, durasi naskah AI bisa diatur, dan Hot Topics bisa ditarik buat memperbarui."
+ "webSha256": "a706c000b6eb499a05094094365eb696047c4db56cbed4c3b6710fa429212082",
+ "webNote": "Judul, caption, dan 5 hashtag buat upload.",
+ "apk": 22,
+ "apkName": "3.9",
+ "apkSha256": "e8c52f4d37a0a561dbc06c5d9ff76139c0ede47f8d449ce48eb7274d56f9dfc0",
+ "apkNote": "Rekam suara di halaman naskah, plus judul, caption, dan 5 hashtag siap salin."
 }
