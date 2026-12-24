@@ -1,10 +1,10 @@
 {
- "web": 17,
+ "web": 18,
  "webNeedsApk": 20,
- "webSha256": "6ea57fc52737a24904f058ed3162351e1eb8bd50e7ca4044cdbde5195c49b68c",
- "webNote": "Donasi lewat QRIS.",
- "apk": 20,
- "apkName": "3.7",
- "apkSha256": "4071952d0e29bce4b70dcb546353b1601667872d2736b09f38df5f63e12bff39",
- "apkNote": "Menu Donasi lewat QRIS udah aktif."
+ "webSha256": "22dc33edadf987509b4b692ce42eed4efafec83a97200afde6821f9ab70f0977",
+ "webNote": "Naskah Sinematik dan pilihan durasi.",
+ "apk": 21,
+ "apkName": "3.8",
+ "apkSha256": "32f8959690f1b419cede24d060bb1c95fedd9e47b2036bd24f05177626dcca88",
+ "apkNote": "Naskah Sinematik per adegan, durasi naskah AI bisa diatur, dan Hot Topics bisa ditarik buat memperbarui."
 }
