@@ -1,10 +1,10 @@
 {
- "web": 20,
+ "web": 21,
  "webNeedsApk": 20,
- "webSha256": "a706c000b6eb499a05094094365eb696047c4db56cbed4c3b6710fa429212082",
- "webNote": "Judul, caption, dan 5 hashtag buat upload.",
- "apk": 22,
- "apkName": "3.9",
- "apkSha256": "e8c52f4d37a0a561dbc06c5d9ff76139c0ede47f8d449ce48eb7274d56f9dfc0",
- "apkNote": "Rekam suara di halaman naskah, plus judul, caption, dan 5 hashtag siap salin."
+ "webSha256": "9a95ab47e36a374d1dd5f030527fda1f30c971dfe6e7fc0c6353a27c29b5d975",
+ "webNote": "Judul beda dari caption, hook bervariasi, dan salinan ChatGPT lebih rapi.",
+ "apk": 23,
+ "apkName": "4.0",
+ "apkSha256": "15b0fd36e5161c8301fea46c1a122ab8bc07a138519dd3b7fed085725041c9bc",
+ "apkNote": "Tombol rekam suara lebih gampang ditemukan, hook bervariasi, dan judul beda dari caption."
 }

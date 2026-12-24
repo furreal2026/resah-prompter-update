@@ -68,7 +68,9 @@ textarea{resize:none;field-sizing:content;display:block}
 .steps{display:inline-flex;gap:3px;margin-right:8px}.steps i{width:14px;height:6px;border-radius:3px;background:var(--line)}.steps i.on{background:var(--act)}
 </style>
 <div class="rug">
+ <p id="upP" aria-hidden="true"></p>
  <div class="bar"><h1><img alt="" src="logo.png" width="38" height="38"><span>Ngonten Mudah</span></h1><button id="avaB" class="ava" aria-label="Profil lu"></button><button id="setBtn" aria-label="Setelan"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14h20M36 14h4M8 34h4M20 34h20"/><circle cx="32" cy="14" r="4"/><circle cx="16" cy="34" r="4"/></svg></button></div>
+ <div id="updB" hidden><span id="updT" role="status"></span><button id="updG">Perbarui</button></div>
  <p class="ask" id="hai">Mau ngonten apa hari ini?</p>
  <div class="tiles">
   <button id="own" disabled><svg class="stk" viewBox="0 0 96 96" aria-hidden="true"><g transform="rotate(38 48 48)"><rect x="29" y="4" width="38" height="88" rx="12" fill="#fff"/><path d="M34 26h28v40L48 87 34 66z" fill="#ffd9a8"/><path d="M34 26h28v38H34z" fill="#8e63ff"/><path d="M34 9h28v11H34z" fill="#ff4f86"/><path d="M34 20h28v6H34z" fill="#e6dcfa"/><path d="M43 79l5 8 5-8z" fill="#17131f"/></g><g transform="rotate(0 48 48)"><g transform="translate(50 44) scale(0.62)"><ellipse cx="-9" cy="-4" rx="3" ry="4.500" fill="#17131f"/><ellipse cx="9" cy="-4" rx="3" ry="4.500" fill="#17131f"/><path d="M-8 6c4 7 12 7 16 0" fill="none" stroke="#17131f" stroke-width="3.200" stroke-linecap="round"/><circle cx="-16" cy="5" r="3.500" fill="#ff4f86" opacity=".55"/><circle cx="16" cy="5" r="3.500" fill="#ff4f86" opacity=".55"/></g></g></svg><span>Naskah sendiri</span></button>
@@ -79,7 +81,6 @@ textarea{resize:none;field-sizing:content;display:block}
 </div>
 
 <div class="list">
- <div id="updB" hidden><span id="updT" role="status"></span><button id="updG">Perbarui</button></div>
  <div class="lead"><h2>Naskah lu</h2><button id="all" hidden></button></div>
  <input id="q" type="search" placeholder="Cari naskah" aria-label="Cari naskah">
  <div id="chips" role="group" aria-label="Saring status"></div>
@@ -126,7 +127,7 @@ input[type=range]{accent-color:var(--act)}
  <div id="extra"></div>
  <h3>Buat upload</h3><div id="upB"><p class="dim">Cuma rekomendasi. Ubah sesuka lu.</p><div class="upL"><label for="up_judul">Judul</label></div><div class="ups"><textarea id="up_judul" rows="1"></textarea><button data-i="copy" id="upS_judul" aria-label="Salin judul"></button></div><div class="upL"><label for="up_caption">Caption</label></div><div class="ups"><textarea id="up_caption" rows="1"></textarea><button data-i="copy" id="upS_caption" aria-label="Salin caption"></button></div><div class="upL"><label for="up_tagar">Hashtag</label><span class="dim" id="upN"></span></div><div class="ups"><textarea id="up_tagar" rows="1"></textarea><button data-i="copy" id="upS_tagar" aria-label="Salin hashtag"></button></div><button class="go" data-i="copy" id="upAll">Salin caption dan hashtag</button><div class="row"><button data-i="spark" id="upAi">Saran lain dari AI</button><button data-i="sync" id="upR" hidden>Balik ke rekomendasi</button></div></div>
  <h3>Versi</h3><p class="dim">Versi lama otomatis disimpan sebelum naskah diganti AI.</p><button data-i="ok" id="keep">Simpan versi sekarang</button><div id="vers" style="margin-top:10px"></div>
- <h3>Lainnya</h3><div class="row"><button data-i="text" id="rec">Teleprompter biasa</button><button data-i="text" id="float">Teks melayang tanpa kamera</button><button data-i="dup" id="dup">Gandakan</button><button data-i="share" id="dl" hidden>Bagikan</button><button data-i="bin" id="del">Hapus naskah</button></div>
+ <h3>Lainnya</h3><div class="row"><button data-i="mik" id="recB2">Rekam suara</button><button data-i="text" id="rec">Teleprompter biasa</button><button data-i="text" id="float">Teks melayang tanpa kamera</button><button data-i="dup" id="dup">Gandakan</button><button data-i="share" id="dl" hidden>Bagikan</button><button data-i="bin" id="del">Hapus naskah</button></div>
  <div class="dock"><button data-i="spark" id="ai" hidden>AI</button><button data-i="copy" id="copy">Salin</button><button data-i="cam" class="go" id="cam">Di atas kamera</button></div>
 </div>
 </main>
@@ -258,13 +259,14 @@ dialog h2::after,.rug h1 span::after,.top::after,#none h2::after,.ctl::after{con
 #donN{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#donN button{border:0;padding:8px 4px;min-height:52px;font-size:15px}#donN [aria-pressed=true]{background:var(--ink);color:#fff}#donL{display:block;margin-top:10px;border-color:transparent;min-height:56px;font-size:20px;font-weight:700;padding-inline:20px}#donL[hidden]{display:none}#donE:empty,#donI:empty{display:none}#donE{margin:8px auto 0}
 .kartu{background:#fff;border-radius:32px;padding:20px;margin-top:14px;text-align:center}.kartu p{margin:0 0 10px}#donR{font:800 28px/1.1 Unbounded,Jakarta,sans-serif;letter-spacing:-.04em}#donQ{display:block;width:min(100%,280px);margin:0 auto 12px;border-radius:14px}.kartu button{width:100%;margin-top:8px;min-height:52px}#donI{margin:12px 0 0!important}#donD ol{padding-left:22px;margin-top:18px}#donD li{margin:6px 0}
 #hotD .fh{position:sticky;top:-14px;z-index:1;background:var(--rug);margin-top:-14px;padding:14px 0 8px}#hotR,#hotR:hover{margin-left:auto;flex:none;background:var(--lime);border-color:var(--lime)}#hotR.putar::before{animation:putar 1s linear infinite}@keyframes putar{to{transform:rotate(1turn)}}
-#hotP{height:0;margin:0 auto!important;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}#hotP.balik{transition:height .2s}
+#hotP,#upP{height:0;margin:0 auto!important;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}#hotP.balik,#upP.balik{transition:height .2s}
 @media(max-width:439px){#hotR{width:48px;height:48px;padding:0;font-size:18px}#hotR span{display:none}#hotR::before{margin:0!important}}
 #dA,#dB{margin:0}#dA .js,#dB .js{margin-top:8px}#dB .js button{background:var(--soft)}#dB .js [aria-pressed=true]{background:var(--ink)}.dur{display:flex;gap:14px;margin-top:10px}.dur label,#topD .dur label{display:flex;align-items:center;gap:8px;margin:0;font:600 16px/1.3 Jakarta,sans-serif;letter-spacing:0}.dur input{width:84px;min-height:48px;text-align:center;font-size:18px}.di{margin:8px 0 0}
 #aiD.solo #out{max-height:44vh}#aiD.solo #out,#aiD.solo #outE{max-height:44dvh}.durR{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}#durB{background:#fff}#outS{margin:0 0 8px;font-weight:600}#outS:empty{display:none}.gam{display:block;width:100%;margin-bottom:6px;font-size:16px}
 #upB{background:var(--soft);border-radius:28px;padding:16px 16px 18px}#upB p{margin:0}.ups{display:flex;gap:8px;align-items:flex-start}.ups textarea{flex:1;min-width:0;background:#fff}.ups button{flex:none;width:48px;height:48px;padding:0;margin-top:2px;background:#fff}.ups button::before,.rk>[data-i]::before{margin:0!important}#upAll{display:block;width:100%;min-height:56px;margin:14px 0 10px}#upB .row{margin:0}#upB .row button{background:#fff}.upL{display:flex;justify-content:space-between;align-items:baseline}
 .rk{display:flex;align-items:center;gap:8px;background:#fff;border-radius:24px;box-shadow:0 2px 14px #7443f012;padding:8px 10px;margin-top:8px}.rk span{flex:1;min-width:0}.rk b{display:block;font-weight:800;line-height:1.3}.rk small{display:block;font-size:13px;color:var(--dim);line-height:1.35}.rk>[data-i]{width:44px;height:44px;min-height:44px;padding:0;flex:none}.rk>[data-a=main]{background:var(--ink);border-color:var(--ink);color:#fff}.rk>[data-a=simpan]{flex:none;padding-inline:12px}
 #recD{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;padding:14px 20px 18px;background:var(--bg)}#recD[open]{display:flex;flex-direction:column}#recD .fh{display:flex;align-items:center;gap:14px}#recD .fh h2{margin:0;font-size:17px}#recX{flex:1;min-height:0;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:24px;font-weight:600;line-height:1.5;padding:18px 0 40vh}#recF{border-top:1.5px solid var(--line);padding-top:12px;text-align:center}#recW{font:800 32px/1.1 Unbounded,Jakarta,sans-serif;letter-spacing:-.04em}#recD .bar{height:10px;border-radius:5px;background:var(--soft);margin:10px 0;overflow:hidden}#recK{display:block;height:100%;width:0;background:var(--rec);border-radius:5px;transition:width .12s}#recE{margin:0 0 10px;min-height:1.5em;font-size:15px;color:var(--dim)}#recGo{display:block;width:100%;min-height:60px;font-size:18px}#recD.on #recW::before{content:'';display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--rec);margin-right:10px}#recZ{width:100%;margin-bottom:10px}
+#updB{margin:12px 0 0;font-weight:700;line-height:1.4}#updG{background:var(--ink)!important;border-color:var(--ink)!important;color:#fff}#setBtn{position:relative}#setBtn.baru::after{content:'';position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:var(--rec);border:2px solid var(--rug)}@media(max-width:899px){html,body{overscroll-behavior-y:contain}}
 </style>
 <dialog id="aiD" aria-labelledby="aiT"><h2 id="aiT">Minta AI</h2><button id="aiAI" class="gt own"></button>
   <textarea id="ask" class="own" rows="2" aria-label="Mau diapain naskahnya" placeholder="Mau diapain? Misalnya: perpendek, atau ganti latarnya jadi rental PS"></textarea>
@@ -286,7 +288,7 @@ dialog h2::after,.rug h1 span::after,.top::after,#none h2::after,.ctl::after{con
  <label for="p_cta" data-i="horn">CTA</label><textarea id="p_cta" rows="2" placeholder="Lu gimana? Tulis di komen."></textarea>
  <p class="dim fs"><span id="pSum" role="status"></span><button data-i="sync" id="pWipe">Kosongkan</button></p>
  <button data-i="text" class="go" id="pMake" disabled>Buat</button></dialog>
-<dialog id="jadiD" aria-labelledby="jadiH"><h2 id="jadiH">Naskah lu jadi</h2><p class="dim" id="jadiS" style="margin:0 0 8px"></p><div id="jadiT"></div><p id="jadiK" style="margin:10px 0 0">Ceritanya karangan AI. Ganti dengan kejadian asli lu sebelum direkam.</p><div class="menu" style="margin-top:14px"><button data-i="cam" class="go" id="jadiCam">Teleprompter di atas kamera</button><button data-i="text" id="jadiRec">Teleprompter biasa</button><button data-i="pen" id="jadiX">Edit dulu</button></div></dialog>
+<dialog id="jadiD" aria-labelledby="jadiH"><h2 id="jadiH">Naskah lu jadi</h2><p class="dim" id="jadiS" style="margin:0 0 8px"></p><div id="jadiT"></div><p id="jadiK" style="margin:10px 0 0">Ceritanya karangan AI. Ganti dengan kejadian asli lu sebelum direkam.</p><div class="menu" style="margin-top:14px"><button data-i="cam" class="go" id="jadiCam">Teleprompter di atas kamera</button><button data-i="text" id="jadiRec">Teleprompter biasa</button><button data-i="mik" id="jadiMic">Rekam suara</button><button data-i="pen" id="jadiX">Edit dulu</button></div></dialog>
 <dialog id="topD" aria-labelledby="topT"><div class="fh"><button data-i="back" id="topX">Kembali</button><h2 id="topT">Naskah AI</h2></div>
  <button id="topAI" class="gt"></button><label for="tema" data-i="chat">Temanya apa?</label><textarea id="tema" rows="2" placeholder="Ketik apa yang lagi bikin lu resah"></textarea>
  <div id="reko" hidden><div id="jA" class="js" role="group" aria-label="Jenis konten" hidden></div><h3>Durasi</h3><div id="dA"></div><h3>Rekomendasi hook</h3><p id="hookN" class="dim" role="status"></p><div id="hooks" role="group" aria-label="Rekomendasi hook"></div><button data-i="spark" id="hookAi" hidden>Cari rekomendasi lain</button></div>
@@ -351,7 +353,7 @@ window.__pick=(cb,stay)=>{picked=cb;$('picks').innerHTML=['router','google','cla
 $('pickX').onclick=()=>$('pickD').close();
 $('picks').onclick=e=>{const b=e.target.closest('button');if(!b)return;who=b.dataset.w;mem.set('ai',who);const f=picked;$('pickD').close();if(who==='router'&&!mode(who))setup().then(()=>f?.(),()=>{});else f?.()};
 let via=null;
-const handoff=(p,sig)=>new Promise((ok,no)=>{const w=who;via={p,ok,no,w};$('viaT').textContent='Ambil jawaban dari '+AI[w].app;$('viaP').textContent=`Aplikasi ${AI[w].app} dibuka dengan permintaan lu. Kirim di sana, salin jawabannya, lalu balik ke sini.`;$('viaE').textContent='';$('viaD').showModal();sig?.addEventListener('abort',()=>$('viaD').close());D.toApp(w,p)});
+const handoff=(p,sig)=>new Promise((ok,no)=>{const w=who;via={p,ok,no,w};$('viaT').textContent='Ambil jawaban dari '+AI[w].app;$('viaP').textContent=`Aplikasi ${AI[w].app} dibuka dengan permintaan lu. Kirim di sana, tekan tombol salin di kotak jawabannya, lalu balik ke sini.`;$('viaE').textContent='';$('viaD').showModal();sig?.addEventListener('abort',()=>$('viaD').close());D.toApp(w,p)});
 $('viaRe').onclick=()=>D.toApp(via.w,via.p);$('viaX').onclick=()=>$('viaD').close();
 $('viaD').onclose=()=>{const v=via;via=null;v?.no({code:'declined',pesan:'Dibatalkan.'})};
 $('viaOk').onclick=()=>{const t=D.clip().trim();if(!t||t===via.p.trim()){$('viaE').textContent=t?'Yang tersalin masih permintaannya. Salin jawabannya dulu.':'Belum ada teks yang disalin.';return}const v=via;via=null;$('viaD').close();v.ok(t)};
@@ -359,9 +361,11 @@ const call=(p,sig,o={})=>new Promise((ok,no)=>{const id=String(++seq);wait[id]={
 /* Belum ada kunci: tawarkan pasang dulu, lalu permintaannya lanjut sendiri. */
 let gate=null;const setup=()=>new Promise((ok,no)=>{gate={ok,no};keyState();$('keyD').showModal();$('keyD').scrollTop=0});
 window.__fetch=url=>new Promise((ok,no)=>{const id=String(++seq);wait[id]={ok,no};D.fetch(id,url)});
-const ask=async(p,sig,o)=>(mode(who)||await setup())==='key'?call(p,sig,o):handoff(p,sig);
+const SALIN='\n\nPENTING: tulis seluruh jawaban di dalam satu blok kode (diapit tiga tanda backtick), biar bisa disalin utuh sekali tekan. Di luar blok kode jangan tulis apa-apa.';
+const ask=async(p,sig,o)=>(mode(who)||await setup())==='key'?call(p,sig,o):handoff(p+SALIN,sig);
 /* rapikan sidik jari mesin: karakter tak terlihat, tanda pisah panjang, kutip miring, tebal markdown */
-const clean=t=>t.trim().replace(/^```\w*\n?|\n?```$/g,'').replace(/[\u00AD\u200B-\u200F\u2060-\u2064\uFEFF]/g,'').replace(/\u00A0|\u202F/g,' ').replace(/\s*[\u2014\u2015]\s*/g,', ').replace(/\u2013/g,'-').replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\u2026/g,'...').replace(/\*\*/g,'').replace(/\\([\[\](){}*_~`#.!>+-])/g,'$1').replace(/, ([,.?!])/g,'$1').trim();
+const pagar=t=>{const m=t.match(/```[^\n`]*\n([\s\S]*?)\n?[ \t]*```/);return m&&m[1].trim().length>t.replace(m[0],'').trim().length?m[1]:t};
+const clean=t=>pagar(t.replace(/\r\n?|[\u2028\u2029\u0085]/g,'\n')).trim().replace(/^```\w*\n?|\n?```$/g,'').replace(/[\u00AD\u200B-\u200F\u2060-\u2064\uFEFF]/g,'').replace(/\u00A0|\u202F/g,' ').replace(/\s*[\u2014\u2015]\s*/g,', ').replace(/\u2013/g,'-').replace(/[\u201C\u201D]/g,'"').replace(/[\u2018\u2019]/g,"'").replace(/\u2026/g,'...').replace(/\*\*/g,'').replace(/\\([\[\](){}*_~`#.!>+-])/g,'$1').replace(/, ([,.?!])/g,'$1').trim();
 const sample=async(p,o={})=>{const text=clean(await ask(p,o.signal,{part:t=>t&&o.onText?.({text:t,delta:''})}));o.onText?.({text,delta:text});return{text}};
 sample.json=async(p,o={})=>{const t=clean(await ask(p,o.signal,{fast:true})),m=t.match(/[\[{][\s\S]*[\]}]/);try{return JSON.parse(m[0])}catch{throw{code:'bad',pesan:'Jawabannya nggak kebaca. Salin seluruh jawabannya, lalu coba lagi.'}}};
 const keyState=()=>{const x=AI[who],m=mode(who),g=who==='google',R=who==='router';$('keyL').hidden=!R;$('keyF').hidden=R;$('keyNo').hidden=!D.hasKey(who);$('keyNo').textContent=R?'Keluar':'Hapus kunci';if(R){$('keyT').textContent='Masuk';$('inS').textContent=m?'Lu udah masuk.':'';$('inOk').textContent=m?'Masuk pakai akun lain':'Masuk';return}$('keyT').textContent='Pakai '+x.nama;$('keyF').className=g?'':'balik';
@@ -393,7 +397,7 @@ window.claude={use:async n=>({db,sample,downloads})[n]||null};
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const ST=[['ide','Ide'],['draf','Draf'],['siap','Siap rekam'],['tayang','Tayang']];
 const EX=[['layar','Teks di layar (hook)'],['visual','Visual pembuka'],['pelajaran','Pelajaran satu kalimat'],['catatan','Catatan']];
-const GAYA=`- Buka dengan hook yang udah dipilih kreator. Kalau belum ada, pakai "Kenapa ya..." lalu keresahan yang langsung kebayang.
+const GAYA=`- Buka dengan hook yang udah dipilih kreator. Kalau belum ada, pilih satu gaya pembuka yang paling pas sama ceritanya, lalu keresahan yang langsung kebayang. Jangan selalu "Kenapa ya...".
 - Bahasa lisan gua/lu, kalimat pendek, kayak cerita ke temen.
 - Kreatornya umur 32, tapi keresahannya relate ke semua umur di TikTok.
 - Pakai detail yang spesifik dan agak receh, bukan kalimat umum.
@@ -457,10 +461,11 @@ const BENTUK=j=>j==='sinema'?`\n\nJawab hanya dengan daftar adegannya, persis be
 const LAB={gambar:'Gambar',visual:'Gambar',shot:'Gambar',suara:'Suara',audio:'Suara',sfx:'Suara',musik:'Suara',narasi:'Narasi',narator:'Narasi',narration:'Narasi',voiceover:'Narasi',vo:'Narasi'},LABR='gambar|visual|shot|suara|audio|sfx|musik|narasi|narator|narration|voice[ -]?over|vo';
 const perAdegan=t=>/(?:adegan|scene)\s*\d/i.test(t)&&new RegExp(`(?:^|[^a-z])(?:${LABR})\\s*(?:\\([^)\\n]*\\)\\s*)?:`,'i').test(t);
 const detik=x=>{const n=[...x.matchAll(/(?:(\d+):)?(\d+)/g)].map(m=>(+m[1]||0)*60+ +m[2]);return n.length>1&&n[1]>n[0]?n[1]-n[0]:n[0]||0};
-const bentuk=t=>{if(!perAdegan(t))return t;
+const baris=t=>t.replace(/\r\n?|[\u2028\u2029\u0085\v\f]/g,'\n').replace(/<br\s*\/?>/gi,'\n').replace(/[ \t]+$/gm,'');
+const bentuk=t=>{t=baris(t);if(!perAdegan(t))return t;
  t=t.replace(/\*\*|__/g,'').replace(/^[ \t]*[-*•#>]+[ \t]*(?=\S)/gm,'');
  t=t.replace(/(^|[\n.!?")\]-][ \t]*)(?:adegan|scene)[ \t]*(\d+)(?=[ \t]*(?:[:.([\-–]|\d|\n|$))/gi,(m,a,n)=>a.replace(/[ \t]+$/,'')+(a&&!a.endsWith('\n')?'\n\n':'')+'ADEGAN '+n);
- t=t.replace(new RegExp(`(^|[ \\t]|\\n)(${LABR})[ \\t]*(\\([^)\\n]*\\))?[ \\t]*:[ \\t]*`,'gi'),(m,a,l,k,p,q)=>{const awal=!a||a==='\n';if(!awal&&l[0]===l[0].toLowerCase())return m;return (a==='\n'?'\n':awal?'':'\n')+LAB[l.toLowerCase().replace(/[ -]/g,'')]+': '});
+ t=t.replace(new RegExp(`(^|[ \\t]|\\n|(?<=[.?!)"”:]))(${LABR})[ \\t]*(\\([^)\\n]*\\))?[ \\t]*:[ \\t]*`,'gi'),(m,a,l,k,p)=>{const awal=p===0||a==='\n';if(!awal&&l[0]===l[0].toLowerCase())return m;return (a==='\n'?'\n':awal?'':'\n')+LAB[l.toLowerCase().replace(/[ -]/g,'')]+': '});
  t=t.replace(/^(ADEGAN \d+[^\n]*?)\[([^\]\n]*\d[^\]\n]*)\]/gm,'$1($2)').replace(/^(ADEGAN \d+)[ \t:.]*\n+[ \t]*(?:durasi[ \t]*:[ \t]*)?[(\[]?[ \t]*(\d+[ \t]*detik)[ \t]*[)\]]?[ \t]*(?=\n)/gim,'$1 ($2)');
  /* judul adegan: ambil detiknya, sisa tulisannya tetap disimpan */
  t=t.replace(/^(ADEGAN \d+)[ \t]*(?:[:.\-–][ \t]*)?([^\n]*)$/gm,(m,h,x)=>{const k=x.match(/\(?[ \t]*((?:\d+:)?\d+(?:[ \t]*(?:-|–|sampai)[ \t]*(?:\d+:)?\d+)?)[ \t]*(?:detik|dtk|s|sec|seconds)?[ \t]*\)?/i),ada=k&&(/detik|dtk|sec|s\b|:\d\d/i.test(k[0])||/^\(.*\)$/.test(k[0].trim())),r=(ada?x.replace(k[0],' '):x).replace(/^[ \t:.\-–]+|[ \t:\-–]+$/g,'').replace(/ {2,}/g,' ');return h+(ada&&detik(k[1])?` (${detik(k[1])} detik)`:'')+(r?' '+r:'')});
@@ -511,7 +516,7 @@ $('back').onclick=()=>go();$('real').onclick=()=>{edit(cur,{karangan:false},1);$
 const sent=s=>s.toLowerCase().split(/[.!?\n]+/).map(x=>x.replace(/[^\p{L}\p{N} ]/gu,'').replace(/\s+/g,' ').trim()).filter(x=>words(x)>4);
 function meter(){const utuh=$('isi').value.trim(),s=lisan(utuh),n=secs(utuh),T=docs[cur]?.durasi,L=T?T*1.4:60;$('sec').textContent=waktu(n);$('fill').style.width=Math.min(100,n/L*100)+'%';$('zona').style.inset=T?'0 21% 0 64%':'';$('durT').textContent=T?`Target ${waktu(T)}, ${kata(utuh)} dari sekitar ${muat(T,docs[cur].jenis).kata} kata`:'Idealnya 30–45 detik';$('wpm').value=wpm;$('wpmL').textContent=`${words(s)} kata, tempo ${wpm} kata per menit`;
  const other=new Set(Object.entries(docs).filter(x=>x[0]!==cur).flatMap(x=>sent(x[1].isi||''))),dup=sent(s).find(x=>other.has(x)),formal=s.match(/(^|[^\p{L}])(saya|aku|kamu|anda)(?!\p{L})/iu);
- const c0=[[HOOK.test(s),'Dibuka pakai hook andalan'],[/gua (pikir|kira)[\s\S]*ternyata/i.test(s),'Ada belokan "Gua pikir... Ternyata..."'],[/\?["”]?$/.test(s),'Ditutup pertanyaan'],[s&&!formal,formal?`Masih ada kata "${formal[2]}", harusnya gua/lu`:'Pakai gua/lu'],[s&&!dup,dup?`Kalimat ini udah pernah dipakai: "${dup}"`:'Nggak ngulang naskah lain']];
+ const c0=[[!!s&&words(s.split(/[?!\n]|\.(?!\.)(?<!\.\.)/)[0])<=15,'Hook pendek, maksimal 15 kata'],[/gua (pikir|kira)[\s\S]*ternyata/i.test(s),'Ada belokan "Gua pikir... Ternyata..."'],[/\?["”]?$/.test(s),'Ditutup pertanyaan'],[s&&!formal,formal?`Masih ada kata "${formal[2]}", harusnya gua/lu`:'Pakai gua/lu'],[s&&!dup,dup?`Kalimat ini udah pernah dipakai: "${dup}"`:'Nggak ngulang naskah lain']];
  const c=(docs[cur].jenis||'keresahan')==='keresahan'?c0:[[!!s&&words(s.split(/[.?!\n]/)[0])<=15,'Hook pendek, maksimal 15 kata'],[!!s&&!/\[[^\]\n]+\]/.test(utuh),'Nggak ada kurung siku yang belum diisi'],...c0.slice(docs[cur].jenis==='sinema'?3:2)];
  $('checks').innerHTML=c.map(([o,t])=>`<li class="${o?'ok':''}">${esc(t)}<span style="position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${o?' (sudah)':' (belum)'}</span></li>`).join('')}
 $('wpm').oninput=e=>{wpm=+e.target.value;LS.set('wpm',wpm);meter();list()};
@@ -537,8 +542,8 @@ $('backup').onclick=()=>save('naskah-konten-resah.txt',Object.values(docs).map(d
 const JENIS={
 keresahan:{n:'Keresahan',i:'chat',a:'',h:['Kenapa ya...','Di umur {u} gua baru tau...','Di umur berapa lo...','Lo tau gak?','Kalo kalian...'],
  f:[['Hook','Kenapa ya... badan udah capek, malah scroll?'],['Cerita atau keresahan','Kejadiannya gimana? Yang spesifik dan receh.'],['Belokan','Gua pikir... Ternyata...'],['Pelajaran','Makanya sekarang gua...'],['CTA','Lu gimana? Tulis di komen.']],
- c:['Kenapa ya... {t} selalu dateng pas gua lagi capek-capeknya?','Di umur {u} gua baru tau, {t} itu nggak kelar cuma dipikirin.','Kalo kalian lagi ngadepin {t}, dipendem apa diceritain?'],
- d:['Kenapa ya... mandi malem mager, tapi abis mandi seger banget?','Kenapa ya... alarm lima biji, bangunnya tetep di yang terakhir?','Di umur {u} gua baru tau, "nanti aja" itu nama lain dari nggak jadi.','Kenapa ya... pas nggak ada duit, semua barang keliatan bagus?','Lo tau gak? Yang bikin lama berangkat itu bukan mandi, tapi bengong sebelum mandi.','Kalo kalian salah sambung nama orang, minta maaf apa pura-pura batuk?','Kenapa ya... lagu sedih malah diputer pas lagi sedih?','Di umur berapa lo sadar tidur siang itu hadiah, bukan hukuman?','Kenapa ya... chat udah diketik panjang, ujungnya cuma dikirim "oke"?','Kalo kalian diajak nongkrong dadakan, langsung jalan apa cari alasan dulu?']},
+ c:['Kenapa ya... {t} selalu dateng pas gua lagi capek-capeknya?','Di umur {u} gua baru tau, {t} itu nggak kelar cuma dipikirin.','Kalo kalian lagi ngadepin {t}, dipendem apa diceritain?','Gua kira {t} itu urusan orang lain. Ternyata gua juga kena.','Jujur ya, soal {t} gua sering pura-pura santai.','Pernah gak sih, {t} bikin lo diem lama di motor?','Dulu gua ngeremehin {t}. Sekarang gua ngerti.','Semalem gua kepikiran {t} sampe jam dua.'],
+ d:['Kenapa ya... mandi malem mager, tapi abis mandi seger banget?','Gua pasang alarm lima biji. Bangunnya tetep di yang terakhir.','Di umur {u} gua baru tau, "nanti aja" itu nama lain dari nggak jadi.','Pernah gak sih, pas nggak ada duit, semua barang keliatan bagus?','Lo tau gak? Yang bikin lama berangkat itu bukan mandi, tapi bengong sebelum mandi.','Kalo kalian salah sambung nama orang, minta maaf apa pura-pura batuk?','Jujur ya, gua kalo sedih malah nyari lagu yang lebih sedih.','Di umur berapa lo sadar tidur siang itu hadiah, bukan hukuman?','Semalem gua ngetik chat panjang banget. Yang kekirim cuma "oke".','Gua kira diajak nongkrong dadakan itu seru. Ternyata gua nyari alasan dulu.','"Udah makan?" Cuma itu isi chat ibu gua. Tapi gua bacanya lama.','Dulu gua pengen cepet gede. Sekarang gua pengen tidur siang.']},
 story:{n:'Storytelling',i:'text',a:'Satu kejadian utuh: situasi, masalah, puncak, akibat. Mulai dari momen paling tegang atau aneh, bukan dari awal kronologi. Pakai potongan dialog pendek. Simpan jawabannya sampai menjelang akhir.',h:['Gua nggak nyangka...','Jadi ceritanya...','Waktu itu gua cuma mau...','Di umur {u} gua baru ngerti...','Jangan ketawa dulu ya...'],
  f:[['Hook','Gua nggak nyangka, gara-gara salah kirim chat...'],['Awal cerita','Lagi di mana, sama siapa, mau ngapain?'],['Puncaknya','Bagian yang bikin panik atau kaget.'],['Akhirnya','Terus jadinya gimana?'],['CTA','Kalian pernah ngalamin juga?']],
  c:['Gua nggak nyangka {t} bisa bikin gua diem seharian.','Jadi ceritanya, semua gara-gara {t}.','Waktu itu gua cuma mau beresin {t}. Malah jadi panjang.','Jangan ketawa dulu ya, ini soal {t}.'],
@@ -559,11 +564,11 @@ komedi:{n:'Komedi',i:'spark',a:'Situasi sehari-hari, makin lama makin parah, lal
  f:[['Hook','Tipe orang yang bilang "gua otw".'],['Situasinya','Lagi ngapain, sama siapa?'],['Makin parah','Naikin satu tingkat lagi.'],['Punchline','Satu kalimat, jangan dijelasin.'],['CTA','Tag temen lu yang kayak gini.']],
  c:['Tipe orang kalo udah urusan {t}.','Kalo kalian punya temen yang ribet soal {t}, ini dia.','Pernah gak sih, {t} malah bikin tambah pusing?','Gua kalo lagi {t}: tenang. Lima menit kemudian: nggak.'],
  d:['Tipe orang yang bilang "gua otw", padahal masih handukan.','Kalo kalian punya temen yang patungan selalu "nanti gua transfer".','Pernah gak sih, senyum ke orang, ternyata dia senyum ke belakang lo?','Gua kalo ditelepon nomor nggak dikenal.','Tipe ibu-ibu pas nemu diskon.','Kenapa ya... pas mau foto keluarga, ada aja yang merem?','Gua kalo disuruh ngomong bahasa Inggris dadakan.','Tipe tamu yang pamit, tapi ngobrol lagi sejam di pintu.']},
-sinema:{n:'Sinematik',i:'film',a:'Cerita pendek yang dituturkan lewat gambar, suara, dan narasi yang hemat. Gambarnya harus bisa direkam sendirian pakai HP, di tempat biasa, tanpa alat mahal. Tulis gambar yang konkret: benda apa, dari jarak mana, cahayanya dari mana. Campur gambar dekat dan jauh. Narasi jangan menjelaskan apa yang sudah kelihatan di gambar. Sediakan satu momen diam tanpa narasi sebelum belokan. Adegan terakhir menyambung ke gambar pertama.',h:['Kenapa ya...','Di umur {u} gua baru tau...','Dulu gua kira...','Malem itu...','Ada satu suara yang...'],
+sinema:{n:'Sinematik',i:'film',a:'Cerita pendek yang dituturkan lewat gambar, suara, dan narasi yang hemat. Gambarnya harus bisa direkam sendirian pakai HP, di tempat biasa, tanpa alat mahal. Tulis gambar yang konkret: benda apa, dari jarak mana, cahayanya dari mana. Campur gambar dekat dan jauh. Narasi jangan menjelaskan apa yang sudah kelihatan di gambar. Sediakan satu momen diam tanpa narasi sebelum belokan. Adegan terakhir menyambung ke gambar pertama.',h:['Dulu gua kira...','Malem itu...','Ada satu suara yang...','Di umur {u} gua baru tau...','Kenapa ya...'],
  f:[['Adegan 1: pembuka','Kenapa ya... rumah kerasa sepi pas kita udah gede?'],['Adegan 2: suasana','Dulu gua paling pengen rumah ini sepi.'],['Adegan 3: ceritanya','Biar bebas. Biar nggak ada yang nyuruh-nyuruh.'],['Adegan 4: momen diam','Boleh kosong. Biar gambarnya yang ngomong.'],['Adegan 5: penutup','Ternyata yang gua kangenin justru berisiknya.']],
  g:['Tangan muter kunci, dari dekat','Ruang tamu gelap, cahaya dari jendela','Meja makan, cuma ada satu piring','HP nyala, ada panggilan tak terjawab','Gua nelepon balik, direkam dari belakang'],
  c:['Kenapa ya... {t} baru kerasa pas udah malem?','Dulu gua kira {t} itu urusan nanti.','Malem itu gua diem lama, mikirin {t}.','Ada satu suara yang selalu ngingetin gua sama {t}.'],
- d:['Kenapa ya... rumah kerasa lebih sepi pas kita udah gede?','Kenapa ya... jalan pulang kerasa lebih jauh pas lagi capek?','Di umur {u} gua baru tau, bapak gua diem bukan berarti nggak peduli.','Kenapa ya... kita baru foto tempat itu pas udah mau pergi?','Dulu gua kira pagi itu berisik. Ternyata itu suara ibu gua masak.','Malem itu lampu kamar gua matiin, tapi kepala gua masih nyala.','Ada satu suara yang selalu bikin gua inget rumah.','Kenapa ya... kursi yang kosong malah paling keliatan?','Dulu gua kira hujan itu ngerepotin. Sekarang gua nungguin.','Di umur {u} gua baru tau, kopi yang gua bikin sendiri rasanya beda pas lagi sendirian.']},
+ d:['Kenapa ya... rumah kerasa lebih sepi pas kita udah gede?','Jalan pulang yang sama. Tapi malem itu kerasa jauh banget.','Di umur {u} gua baru tau, bapak gua diem bukan berarti nggak peduli.','Gua baru foto tempat itu pas udah mau pergi.','Dulu gua kira pagi itu berisik. Ternyata itu suara ibu gua masak.','Malem itu lampu kamar gua matiin, tapi kepala gua masih nyala.','Ada satu suara yang selalu bikin gua inget rumah.','Ada satu kursi yang nggak pernah gua geser.','Dulu gua kira hujan itu ngerepotin. Sekarang gua nungguin.','Di umur {u} gua baru tau, kopi yang gua bikin sendiri rasanya beda pas lagi sendirian.']},
 vlog:{n:'Vlog harian',i:'cam',a:'Potongan hari yang mengalir dari awal sampai akhir, tiap bagian ada satu gambar yang gampang direkam. Santai, seperti ngajak teman ikut. Satu momen kecil yang bikin hari itu beda.',h:['Sehari jadi...','Ikut gua...','Hari ini gua...','Rencananya sih...','Jam segini gua udah...'],
  f:[['Hook','Rencananya sih hari ini santai.'],['Mulai harinya','Bangun jam berapa, ngapain dulu?'],['Kejadian serunya','Yang bikin hari ini beda.'],['Penutup hari','Ngerasa apa pas mau tidur?'],['CTA','Hari kalian gimana?']],
  c:['Ikut gua seharian ngurusin {t}.','Rencananya sih {t} doang. Ternyata nggak.','Hari ini gua nyobain {t} dari pagi.','Sehari bareng {t}, dari bangun sampe tidur.'],
@@ -631,13 +636,14 @@ async function hotGet(m){if(hotBusy)return;hotBusy=true;hotDraw();let google=[];
  hotBusy=false;if(google.length||baru){hot={t:google.length?Date.now():hot?.t||0,google:google.length?google:hot?.google||[],...(baru||hot?.sos?{sos:baru||hot.sos}:{})};try{await db.doc('atur/hot').set(hot)}catch{}hotDraw();if(m)$('hotS').textContent=google.length?`Baru aja diperbarui. Berikutnya otomatis ${tgl(hot.t+WEEK)}.`:'TikTok dan Instagram udah diperbarui. Google belum bisa dibuka, coba lagi nanti.'}else{hotDraw();$('hotS').textContent='Belum bisa diperbarui. Cek internet lu, terus coba lagi.'}}
 const hotDue=()=>{if(!hot||Date.now()-hot.t>WEEK)hotGet()};
 $('hot').onclick=()=>{hotDraw();$('hotD').showModal();$('hotD').scrollTop=0;hotDue()};$('hotX').onclick=()=>$('hotD').close();$('hotR').onclick=()=>hotGet(true);
-/* tarik ke bawah dari posisi paling atas = perbarui */
-{const d=$('hotD'),h=$('hotP');let y=null,x=0,k=0;
+/* tarik ke bawah dari posisi paling atas = perbarui; dipakai Hot Topics dan halaman depan */
+const tarik=(d,h,boleh,jalan,tx)=>{let y=null,x=0,k=0;
 const tutup=()=>{y=null;k=0;h.classList.add('balik');h.style.height='0'};
-d.addEventListener('touchstart',e=>{y=null;if(d.scrollTop>0||hotBusy||e.touches.length>1)return;y=e.touches[0].clientY;x=e.touches[0].clientX;k=0;h.classList.remove('balik')},{passive:true});
+d.addEventListener('touchstart',e=>{y=null;if(!boleh()||e.touches.length>1)return;y=e.touches[0].clientY;x=e.touches[0].clientX;k=0;h.classList.remove('balik')},{passive:true});
 d.addEventListener('touchmove',e=>{if(y===null)return;if(e.touches.length>1)return tutup();const t=e.touches[0],v=t.clientY-y;if(!k&&(v<8||Math.abs(t.clientX-x)>v)){if(v<-4||Math.abs(t.clientX-x)>12)y=null;return}
- if(e.cancelable)e.preventDefault();k=Math.max(0,Math.min(64,v*.5));h.style.height=k+'px';h.textContent=k>=48?'Lepas buat memperbarui':'Tarik buat memperbarui'},{passive:false});
-d.addEventListener('touchend',()=>{if(y===null)return;const go=k>=48;tutup();if(go)hotGet(true)});d.addEventListener('touchcancel',tutup)}
+ if(e.cancelable)e.preventDefault();k=Math.max(0,Math.min(64,v*.5));h.style.height=k+'px';h.textContent=k>=48?'Lepas buat '+tx:'Tarik buat '+tx},{passive:false});
+d.addEventListener('touchend',()=>{if(y===null)return;const go=k>=48;tutup();if(go)jalan()});d.addEventListener('touchcancel',tutup)};
+tarik($('hotD'),$('hotP'),()=>$('hotD').scrollTop<=0&&!hotBusy,()=>hotGet(true),'memperbarui');
 
 /* halaman depan */
 let full=false;
@@ -692,12 +698,19 @@ const tagDok=d=>{const t=temaDok(d).toLowerCase(),k=(t.match(/\p{L}[\p{L}\p{N}]*
  const S=sos().tag,rame=S?.rame?.length?S.rame:TAG.rame,hari=new Date().toISOString().slice(0,10),semua=t+' '+(d.judul||'');
  for(const [re,x,sampai] of TAG.musim)if(hari<=sampai&&re.test(semua))tambah(x);
  for(const x of [...inti].sort((p,q)=>q.length-p.length))if(a.length<3)tambah(x);
- const g=Object.keys(KATA).find(q=>new RegExp(KATA[q],'i').test(semua));if(g&&a.length<3&&(umur()>17||g!=='Percintaan'))tambah(TAG.grup[g]);
+ const g=Object.keys(KATA).find(q=>kena(q,semua));if(g&&a.length<3&&(umur()>17||g!=='Percintaan'))tambah(TAG.grup[g]);
  const J2=TAG.jenis[d.jenis||'keresahan']||TAG.jenis.lain;tambah(J2[0]);tambah(rame[0]);tambah(J2[1]);for(const x of rame)tambah(x);return a};
 const UP=['judul','caption','tagar'];
-const saran=d=>{const j=judulDok(d);return{judul:j,caption:j,tagar:tulisTag(tagDok(d))}};
+/* caption selalu beda dari judul: temanya, lalu ajakan dari kalimat tanya terakhir di naskah */
+const samaT=(a,b)=>{const n=x=>x.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');return n(a)===n(b)};
+const captionDok=(d,judul)=>{const tm=String(d.catatan||'').match(/^Tema: *(.+)$/m)?.[1]?.trim()||(words(d.judul||'')<=5?(d.judul||'').trim():''),t=tm&&words(tm)<=8?tm.charAt(0).toLowerCase()+tm.slice(1).replace(/[.?!…]+$/,''):'',s=lisan(d.isi||'').trim(),
+ tanya=(s.match(/[^.?!\n]+\?(?=\s*$)/)?.[0]||'').trim(),jual=['promo','review','kuliner'].includes(d.jenis),n=Math.floor((d.dibuat||0)/1000)%3;
+ const buka=t?(jual?[`Gua ceritain soal ${t}.`,`Soal ${t}, ini versi jujurnya.`,`Buat yang lagi nyari ${t}.`]:[`Cerita gua soal ${t}.`,`Soal ${t}, versi gua begini.`,`Lagi ngomongin ${t} nih.`])[n]:'';
+ const ajak=tanya&&words(tanya)>=2&&!samaT(tanya,judul)?tanya:(jual?['Mau tanya apa? Tulis di komen.','Kalian tim beli atau tim skip?','Udah pernah coba juga?']:['Kalian gimana? Cerita di komen.','Lu pernah ngalamin juga?','Versi lu kayak gimana?'])[n];
+ return[buka,ajak].filter(Boolean).join(' ')};
+const saran=d=>{const j=judulDok(d);return{judul:j,caption:captionDok(d,d.up?.judul||j),tagar:tulisTag(tagDok(d))}};
 /* yang dipakai: isian pengguna dulu, lalu rekomendasi. Caption lama dari versi sebelumnya tetap dihormati. */
-const unggah=d=>{const s=saran(d),u=d.up||{},lama=(d.caption||'').trim(),lt=lama.match(/#[\p{L}\p{N}_]+/gu),o={judul:u.judul||s.judul,caption:u.caption||lama.replace(/#[\p{L}\p{N}_]+/gu,'').trim()||(u.judul||s.caption),tagar:u.tagar||(lt?tulisTag(rapiTag(lt.join(' '))):s.tagar)};return o};
+const unggah=d=>{const s=saran(d),u=d.up||{},lama=(d.caption||'').trim(),lt=lama.match(/#[\p{L}\p{N}_]+/gu),o={judul:u.judul||s.judul,caption:u.caption||lama.replace(/#[\p{L}\p{N}_]+/gu,'').trim()||s.caption,tagar:u.tagar||(lt?tulisTag(rapiTag(lt.join(' '))):s.tagar)};return o};
 const upDraw=()=>{const d=docs[cur];if(!d)return;const o=unggah(d);for(const k of UP){const e=$('up_'+k);if(document.activeElement!==e&&e.value!==o[k]){e.value=o[k];grow(e)}}
  $('upR').hidden=!UP.some(k=>d.up?.[k])&&!d.caption;const n=rapiTag($('up_tagar').value).length;$('upN').textContent=`${n} dari 5 hashtag`};
 for(const k of UP){const e=$('up_'+k);e.oninput=()=>{if(!cur)return;const p={up:{...docs[cur].up,[k]:e.value}};if(k!=='judul')p.caption='';if(k!=='judul'&&docs[cur].caption){const o=unggah(docs[cur]),x=k==='caption'?'tagar':'caption';p.up[x]=p.up[x]||o[x]}edit(cur,p);grow(e);$('upR').hidden=false;if(k==='tagar')$('upN').textContent=`${rapiTag(e.value).length} dari 5 hashtag`};
@@ -711,13 +724,15 @@ $('upAll').onclick=()=>upSalin($('up_caption').value.trim()+'\n\n'+tulisTag(rapi
 const upGanti=(p,m)=>{const id=cur,o={up:docs[id].up||{},caption:docs[id].caption||''};edit(id,p,1);upDraw();toast(m,'Urungkan',()=>{edit(id,o,1);if(cur===id)upDraw()})};
 $('upR').onclick=()=>upGanti({up:{},caption:''},'Balik ke rekomendasi.');
 $('upAi').onclick=async()=>{const id=cur,d=docs[id],b=$('upAi');b.disabled=true;b.textContent='AI lagi mikir…';
- try{const S=sos().tag,r=await sample.json(ctx()+`\nTEMA: ${temaDok(d)}\nNASKAH:\n${lisan(d.isi).slice(0,3000)||'(belum ada, pakai temanya)'}\n\nTUGAS: buat bahan upload TikTok. Jawab hanya JSON object dengan key: judul (maksimal 60 huruf, bikin kepo tapi jujur sesuai isi), caption (satu atau dua kalimat pendek gaya ngobrol yang nyambung dari judul, tanpa hashtag), tagar (array tepat 5 hashtag tanpa spasi: 3 yang spesifik ke isi video, 1 jenis kontennya, 1 yang umum seperti ${(S?.rame?.length?S.rame:TAG.rame).slice(0,3).join(' atau ')}). Jangan mengarang fakta, angka, atau klaim populer.`,{cache:false});
+ try{const S=sos().tag,r=await sample.json(ctx()+`\nTEMA: ${temaDok(d)}\nNASKAH:\n${lisan(d.isi).slice(0,3000)||'(belum ada, pakai temanya)'}\n\nTUGAS: buat bahan upload TikTok. Jawab hanya JSON object dengan key: judul (maksimal 60 huruf, bikin kepo tapi jujur sesuai isi), caption (satu atau dua kalimat pendek gaya ngobrol yang menambah konteks atau mengajak ngobrol, tanpa hashtag, dan TIDAK boleh mengulang kalimat judul), tagar (array tepat 5 hashtag tanpa spasi: 3 yang spesifik ke isi video, 1 jenis kontennya, 1 yang umum seperti ${(S?.rame?.length?S.rame:TAG.rame).slice(0,3).join(' atau ')}). Jangan mengarang fakta, angka, atau klaim populer.`,{cache:false});
   const t=rapiTag([].concat(r?.tagar||[]).flatMap(x=>{const q=String(x).split('#').filter(y=>y.trim());return q.map(y=>y.replace(/[^\p{L}\p{N}_]/gu,''))}).join(' ')),u={judul:String(r?.judul||'').trim().slice(0,120),caption:String(r?.caption||'').replace(/#[\p{L}\p{N}_]+/gu,'').trim().slice(0,600),tagar:tulisTag(t.length?[...t,...tagDok(d).filter(x=>!t.some(y=>y.toLowerCase()===x))].slice(0,5):tagDok(d))};
-  if(!u.judul&&!u.caption)throw{code:'bad',pesan:'Jawabannya nggak kebaca. Coba lagi.'};if(!docs[id])return;
+  if(u.caption&&samaT(u.caption,u.judul))u.caption=captionDok(d,u.judul);if(!u.judul&&!u.caption)throw{code:'bad',pesan:'Jawabannya nggak kebaca. Coba lagi.'};if(!docs[id])return;
   if(cur===id)upGanti({up:u,caption:''},'Saran AI dipasang.');else edit(id,{up:u,caption:''},1)}catch(x){toast(oops(x))}b.disabled=false;b.textContent='Saran lain dari AI'};
 
 /* Rekam suara: berkasnya diurus Android, halaman ini cuma tombol dan daftarnya */
-const REK=typeof Droid.recStart==='function';$('recS').hidden=!REK;
+const REK=typeof Droid.recStart==='function';$('recS').hidden=false;
+/* tampilan bisa lebih baru dari APK-nya: tombolnya tetap ada, dan menjelaskan apa yang kurang */
+const recPerlu=()=>{if(REK)return false;toast('Rekam suara butuh versi 3.9.','Perbarui',()=>{go();chk(true)});return true};
 const jamnya=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 let recId=null,rkT=0,recOn=false,recMain='',recGeser=false;
 const recData=()=>{try{return JSON.parse(Droid.recList(cur)||'[]')}catch{return[]}};
@@ -730,7 +745,7 @@ $('recL').onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=b.
 const recBar=()=>{if(!recOn)return;const ms=Droid.recMs();if(ms<0)return;$('recW').textContent=jamnya(ms);$('recK').style.width=Math.min(100,Math.sqrt(Droid.recLevel()/32767)*100)+'%';
  const x=$('recX');if(!recGeser&&words(x.textContent)>12){const h=x.scrollHeight,p=ms/1000/Math.max(5,ucap(words(x.textContent)));x.scrollTop=p*h-x.clientHeight*.3}};
 const recKeadaan=on=>{recOn=on;clearInterval(rkT);$('recGo').textContent=on?'Berhenti':'Mulai rekam';$('recGo').dataset.i=on?'henti':'mik';$('recD').classList.toggle('on',on);if(on){recGeser=false;$('recX').scrollTop=0;rkT=setInterval(recBar,120)}else $('recK').style.width='0'};
-$('recB').onclick=()=>{flush(cur);recStop();recId=cur;const t=lisan($('isi').value.trim()).trim();$('recX').textContent=t||'Naskahnya masih kosong. Lu tetap bisa rekam bebas.';$('recW').textContent='0:00';$('recE').textContent='Rekaman cuma disimpan di HP ini.';$('recZ').hidden=true;recKeadaan(false);$('recD').showModal();$('recX').scrollTop=0};
+$('recB').onclick=$('recB2').onclick=$('jadiMic').onclick=()=>{if($('jadiD').open)$('jadiD').close();if(recPerlu())return;flush(cur);recStop();recId=cur;const t=lisan($('isi').value.trim()).trim();$('recX').textContent=t||'Naskahnya masih kosong. Lu tetap bisa rekam bebas.';$('recW').textContent='0:00';$('recE').textContent='Rekaman cuma disimpan di HP ini.';$('recZ').hidden=true;recKeadaan(false);$('recD').showModal();$('recX').scrollTop=0};
 $('recGo').onclick=()=>{if(recOn){Droid.recStop();return}$('recE').textContent='';$('recGo').disabled=true;Droid.recStart(recId)};
 for(const n of['touchstart','wheel'])$('recX').addEventListener(n,()=>{recGeser=true},{passive:true});
 $('recX2').onclick=()=>$('recD').close();$('recD').onclose=()=>{if(recOn)Droid.recStop()};$('recZ').onclick=()=>Droid.recSetelan();
@@ -739,7 +754,7 @@ window.__rec=m=>{$('recGo').disabled=false;
  if(m==='habis'){recMain='';recDraw();return}
  if(m==='tersimpan')return toast('Rekaman tersimpan di folder Musik, Ngonten Mudah.');if(m==='gagalsimpan')return toast('Gagal menyimpan rekaman. Coba lewat Bagikan.');if(m==='bagi')return;
  recKeadaan(false);$('recZ').hidden=m!=='ditolak';
- if(m==='jadi'){recDraw();if($('recD').open)$('recD').close();toast('Rekaman tersimpan.')}
+ if(m==='jadi'){recDraw();if($('recD').open)$('recD').close();toast('Rekaman tersimpan.');$('recS').scrollIntoView({block:'center'})}
  else $('recE').textContent={pendek:'Rekamannya kependekan. Coba lagi.',tolak:'Butuh izin mikrofon buat merekam. Tekan Mulai rekam, lalu izinkan.',ditolak:'Izin mikrofon dimatikan. Buka setelan, pilih Izin, lalu nyalakan Mikrofon.'}[m]||'Mikrofonnya nggak bisa dipakai. Mungkin lagi dipakai aplikasi lain.'};
 /* balik dari aplikasi lain: samakan dengan keadaan sebenarnya */
 addEventListener('visibilitychange',()=>{if(!REK||document.hidden)return;if(recOn&&Droid.recMs()<0){recKeadaan(false);if($('recD').open)$('recD').close()}recMain='';recDraw()});
@@ -754,7 +769,7 @@ const ATURAN=`- Satu ide per naskah. Hook selesai diucapkan dalam 3 detik.
 - Jangan mengarang statistik, fakta, atau pencapaian atas nama kreator.`;
 const jkNow=()=>cur&&docs[cur]?docs[cur].jenis||'keresahan':jk;
 const siapa=()=>{const j=J(jkNow());return `KREATOR: umur ${umur()} tahun. Rujukan umur, zaman, dan pengalamannya harus cocok dengan umur itu.${umur()<18?' Kreatornya masih di bawah umur: jangan ada percintaan dewasa, alkohol, rokok, judi, atau pinjaman uang.':''}\nJENIS KONTEN: ${j.n}. ${j.a} Kalau bentrok dengan aturan gaya di atas, ikuti aturan jenis konten ini.`};
-const ctx=()=>`Kamu membantu kreator TikTok Indonesia menulis naskah video pendek.\n\nATURAN GAYA:\n${U(gaya)}\n${ATURAN}\n\n${siapa()}\n\nNASKAH LAIN (jangan diulang kalimat atau susunannya):\n${Object.entries(docs).filter(x=>x[0]!==cur&&words(x[1].isi)>25).sort((a,b)=>b[1].diubah-a[1].diubah).slice(0,4).map(x=>x[1].isi.slice(0,700)).join('\n---\n')||'(belum ada)'}\n`;
+const ctx=()=>`Kamu membantu kreator TikTok Indonesia menulis naskah video pendek.\n\nATURAN GAYA:\n${U(gaya).replace(/pakai "Kenapa ya\.\.\." lalu/,'pilih gaya pembuka yang paling pas, lalu')}\n${ATURAN}\n\n${siapa()}\n\nNASKAH LAIN (jangan diulang kalimat atau susunannya):\n${Object.entries(docs).filter(x=>x[0]!==cur&&words(x[1].isi)>25).sort((a,b)=>b[1].diubah-a[1].diubah).slice(0,4).map(x=>x[1].isi.slice(0,700)).join('\n---\n')||'(belum ada)'}\n`;
 const ACT={tulis:['Tulis dari keresahan ini','Tulis satu naskah lengkap dari keresahan itu. Pertahankan kalimat pembukanya persis seperti yang udah dipilih.'],pendek:['Perpendek','Perpendek naskah supaya 30-35 detik (75-87 kata). Pertahankan hook, belokan, dan bagian paling lucu.'],receh:['Lebih receh','Tambah detail receh yang spesifik dan bikin lebih lucu dari kejadiannya, tanpa menambah panjang banyak.'],belok:['Belokan lebih kuat','Kuatkan bagian "Gua pikir... Ternyata..." supaya jujur dan nggak ketebak. Bagian lain sebisa mungkin tetap.'],tutup:['Penutup lain','Ganti hanya bagian pelajaran dan pertanyaan penutupnya.'],hook:['5 hook lain','']};
 let ctl=null,last=null,res='';
 function openAi(solo){$('ask').value='';who2();$('aiD').classList.toggle('solo',solo===true);$('aiT').textContent=solo===true?'Naskah AI':'Minta AI';$('out').hidden=$('use').hidden=$('again').hidden=$('outB').hidden=$('outD').hidden=true;$('outS').textContent='';editOff();$('aiD').showModal()}
@@ -764,7 +779,7 @@ $('askGo').onclick=()=>{const v=$('ask').value.trim();if(v)run('custom',v);else 
 async function run(a,txt){ctl?.abort();const c=ctl=new AbortController();last=[a,txt];res='';editOff();$('outB').hidden=true;$('use').disabled=false;const id=cur,d=docs[id],out=$('out');out.hidden=false;out.textContent='AI lagi mikir…';const t0=Date.now(),tm=setInterval(()=>{if(c!==ctl||!out.textContent.startsWith('AI lagi mikir'))clearInterval(tm);else out.textContent=`AI lagi mikir… ${Math.round((Date.now()-t0)/1000)} detik`},1000);$('use').hidden=$('again').hidden=$('outD').hidden=true;$('outS').textContent='';$('stop').hidden=false;const jn=jkNow(),sin=jn==='sinema',T=d.durasi||durNow,baru=a==='tulis'||a==='custom'&&words(d.isi)<25,rapi=t=>sin?rapiAdegan(t,baru||a==='durasi'?T:0):t;
  const base=ctx()+`\nJUDUL: ${d.judul}\nCATATAN KREATOR: ${d.catatan||'-'}\nNASKAH SEKARANG:\n${a==='durasi'?txt:d.isi}\n\nTUGAS: `,pasin=t=>`${secs(t)<T?'Perpanjang':'Perpendek'} naskah itu supaya pas ${waktu(T)}. Sekarang ${kata(t)} kata, sekitar ${waktu(secs(t))}. Kalimat pembukanya tetap sama persis. Alur, gaya, dan belokannya dipertahankan.${secs(t)<T?' Tambah kejadian, dialog, atau detail baru, jangan mengulang.':' Buang bagian yang paling lemah.'}`+panjang(T,jn)+BENTUK(jn);
  try{if(a==='hook'){const h=await sample.json(base+'Buat 5 pilihan kalimat pembuka yang berbeda sudut, maksimal 20 kata. Dua diawali "Kenapa ya...", sisanya masing-masing diawali "Di umur 32 gua baru tau...", "Lo tau gak?", dan "Kalo kalian...". Jawab hanya JSON array berisi 5 string.',{signal:c.signal,cache:false});if(c!==ctl)return;out.textContent='Ketuk satu buat ganti paragraf pertama.';(Array.isArray(h)?h:[]).forEach(s=>{const b=document.createElement('button');b.textContent=String(s);b.style.marginTop='8px';b.onclick=()=>{if(cur!==id)return;const p=docs[id].isi.split(/\n\s*\n/);p[0]=String(s);$('aiD').close();swap(p.join('\n\n'))};out.append(b)})}
-  else{const r=await sample(base+(a==='custom'?(words(d.isi)<25?'Tulis satu naskah lengkap, pertahankan kalimat pembuka yang udah ada. Permintaan kreator: '+txt:'Ubah naskah sesuai permintaan kreator: '+txt):a==='tulis'&&!d.isi.trim()?'Tulis satu naskah lengkap dengan tema di JUDUL. Buka dengan salah satu gaya hook ini: '+J(jkNow()).h.map(x=>'"'+U(x)+'"').join(', ')+'.':a==='durasi'?pasin(txt):ACT[a][1])+(a==='durasi'?'':(baru?panjang(T,jn):'')+BENTUK(jn)),{signal:c.signal,cache:false,onText:({text})=>{if(c===ctl)out.textContent=text}});if(c!==ctl)return;res=rapi(r.text.trim());out.textContent=res;
+  else{const r=await sample(base+(a==='custom'?(words(d.isi)<25?'Tulis satu naskah lengkap, pertahankan kalimat pembuka yang udah ada. Permintaan kreator: '+txt:'Ubah naskah sesuai permintaan kreator: '+txt):a==='tulis'&&!d.isi.trim()?'Tulis satu naskah lengkap dengan tema di JUDUL. Kalimat pertamanya langsung hook, maksimal 15 kata, pakai salah satu gaya ini, pilih yang paling pas: '+gayaHook(J(jkNow()),4).map(x=>'"'+x+'"').join(', ')+'. Tiga titik di contoh itu diisi, bukan ditulis apa adanya.'+hindari():a==='durasi'?pasin(txt):ACT[a][1])+(a==='durasi'?'':(baru?panjang(T,jn):'')+BENTUK(jn)),{signal:c.signal,cache:false,onText:({text})=>{if(c===ctl)out.textContent=text}});if(c!==ctl)return;res=rapi(r.text.trim());out.textContent=res;
    /* AI sering salah hitung kata: kalau jauh dari durasi, minta dirapikan sekali lagi */
    if((baru||a==='durasi')&&res&&__ai.direct()&&meleset(res,T)>.15&&secs(res)>5){$('outS').textContent=`Baru ${waktu(secs(res))}, lagi dipas-in ke ${waktu(T)}…`;try{const q=await sample(ctx()+`\nJUDUL: ${d.judul}\nNASKAH SEKARANG:\n${res}\n\nTUGAS: `+pasin(res),{signal:c.signal,cache:false}),b=rapi(q.text.trim());if(c!==ctl)return;if(b&&meleset(b,T)<meleset(res,T))res=b}catch(e){if(c!==ctl)return}out.textContent=res}
    $('outS').textContent=!res?'':sin&&!SIN.test(res)?'Bagian Narasi nggak ketemu. Cek hasilnya, atau salin ulang seluruh jawabannya.':ringkas(res)+(baru||a==='durasi'?`. Target ${waktu(T)}.`:'.');$('outD').hidden=!res||cur!==id;$('use').hidden=$('outB').hidden=!res||cur!==id}}
@@ -803,8 +818,25 @@ const who2=()=>{for(const i of['topAI','aiAI'])$(i).textContent='Dibantu '+__ai.
 let tp={hook:'',ai:{}},hctl=null,recT=0,recMsg='';
 const temaNow=()=>$('tema').value.trim();
 /* contoh bawaan muncul seketika; rekomendasi yang pas dicari AI setelah berhenti mengetik */
-const near=t=>[...(jk==='keresahan'?bank(t):[]),...J(jk).c.map(x=>x.replaceAll('{t}',t.charAt(0).toLowerCase()+t.slice(1)))].slice(0,5).map(U);
-const bank=t=>Object.keys(KATA).filter(k=>umur()>17||k!=='Percintaan').filter(k=>new RegExp(KATA[k],'i').test(t)).slice(0,1).flatMap(k=>BANK[k]);
+const nearK={},near=t=>nearK[t+'|'+jk]??=urutH([...(jk==='keresahan'?bank(t):[]),...J(jk).c.map(x=>x.replaceAll('{t}',t.charAt(0).toLowerCase()+t.slice(1)))],5).map(U);
+/* Variasi pembuka: gaya yang baru dipakai di naskah lain digilir dulu, "Kenapa ya..." maksimal satu */
+const GAYAH=['Gua kira... ternyata...','Jujur ya...','Pernah gak sih...','Dulu gua...','Semalem gua...','Ada satu hal yang...','Gua baru sadar...','Coba inget-inget...','langsung ucapan orang lain, misalnya kata ibu, bos, atau temen','langsung di tengah kejadian, tanpa pengantar','pengakuan yang agak malu-maluin','satu benda atau angka yang spesifik dan bikin penasaran'];
+const POLAH=[/^kenapa ya/i,/^(di ?)?umur \d+/i,/^(di ?)?umur berapa/i,/^lo tau/i,/^kal(o|au) kalian/i,/^(gua|gue) (kira|pikir)/i,/^jujur/i,/^pernah (gak|nggak|ga)/i,/^dulu/i,/^(semalem|tadi malem|kemarin)/i,/^ada satu/i,/^(gua|gue) baru sadar/i,/^coba inget/i];
+const acakH=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const bukaan=d=>lisan(d.isi||'').trim().split('\n')[0].slice(0,120);
+/* pembuka enam naskah terakhir, selain yang sedang dibuka */
+const baruPakai=()=>Object.entries(docs).filter(([k,d])=>k!==cur&&(d.isi||'').trim()).sort((a,b)=>b[1].diubah-a[1].diubah).slice(0,6).map(x=>bukaan(x[1]));
+const polaKe=t=>POLAH.findIndex(p=>p.test(t.replace(/^["“\s]+/,'')));
+const gayaHook=(j,n)=>{const pakai=new Set(baruPakai().map(polaKe).filter(x=>x>=0)),khas=acakH(j.h),umum=acakH(GAYAH),semua=[];
+ for(let i=0;i<Math.max(khas.length,umum.length);i++){if(khas[i])semua.push(khas[i]);if(umum[i])semua.push(umum[i])}
+ const unik=[...new Set(semua)],segar=unik.filter(x=>!pakai.has(polaKe(U(x)))),lama=unik.filter(x=>pakai.has(polaKe(U(x))));return[...segar,...lama].slice(0,n).map(U)};
+const hindari=()=>{const a=baruPakai();return a.length?`\n\nPEMBUKA YANG BARU DIPAKAI (jangan ulang kalimat maupun polanya):\n${a.map(x=>'- '+x).join('\n')}`:''};
+/* urutan contoh bawaan: pola berbeda dulu, dan tetap sama selama temanya sama */
+const urutH=(a,n)=>{const pakai=new Set(baruPakai().map(polaKe)),ada=new Set(),satu=[],sisa=[];for(const x of acakH(a)){const p=polaKe(x);if(p<0||!ada.has(p)){ada.add(p);satu.push(x)}else if(p)sisa.push(x)}
+ satu.sort((x,y)=>pakai.has(polaKe(x))-pakai.has(polaKe(y)));return[...satu,...sisa].slice(0,n)};
+
+const kena=(k,t)=>new RegExp('(?:^|[^a-z])(?:'+KATA[k]+')','i').test(t);
+const bank=t=>Object.keys(KATA).filter(k=>umur()>17||k!=='Percintaan').filter(k=>kena(k,t)).slice(0,1).flatMap(k=>BANK[k]);
 function hooks(){who2();durInfo?.();$('topAi').disabled=!durOk;const t=temaNow(),ai=tp.ai[t+'|'+jk]||[],rows=ai.length?ai:t?near(t):[],used=new Set(Object.values(docs).map(d=>lisan(d.isi||'').split('\n')[0].trim()));
  $('reko').hidden=t.length<3;$('topF').hidden=!t;
  $('hooks').innerHTML=rows.map(h=>`<button data-h="${esc(h)}" aria-pressed="${h===tp.hook}">${esc(h)}${used.has(h)?'<br><span class="dim">Udah pernah dipakai</span>':''}</button>`).join('');
@@ -812,7 +844,7 @@ function hooks(){who2();durInfo?.();$('topAi').disabled=!durOk;const t=temaNow()
  $('hookAi').hidden=!sample||!!hctl;$('hookAi').textContent=ai.length?'Cari rekomendasi lain':'Cari rekomendasi pakai AI';
  $('topAi').textContent=tp.hook?'Tulis pakai hook ini':'Tulis naskahnya'}
 async function recom(more){const t=temaNow();if(t.length<3||!sample||(!more&&tp.ai[t+'|'+jk]))return;hctl?.abort();const c=hctl=new AbortController();recMsg='';hooks();
- try{const r=await sample.json(ctx()+`\nTEMA: ${t}\nJANGAN DIULANG: ${(tp.ai[t+'|'+jk]||[]).join(' | ')||'-'}\n\nTUGAS: buat 5 hook yang pas banget sama tema itu, masing-masing satu dengan gaya pembuka: ${J(jk).h.map(x=>'"'+U(x)+'"').join(', ')}. Bikin kepo, spesifik, agak receh, maksimal 18 kata. Jangan mengarang fakta atau angka. Jawab hanya JSON array berisi 5 string.`,{signal:c.signal,cache:false});
+ try{const r=await sample.json(ctx()+`\nTEMA: ${t}\nJANGAN DIULANG: ${(tp.ai[t+'|'+jk]||[]).join(' | ')||'-'}\n\nTUGAS: buat 5 hook yang pas banget sama tema itu, masing-masing satu dengan gaya pembuka berbeda: ${gayaHook(J(jk),5).map(x=>'"'+x+'"').join(', ')}. Jangan ada dua hook dengan pola yang sama. Bikin kepo, spesifik, agak receh, maksimal 18 kata. Jangan mengarang fakta atau angka. Jawab hanya JSON array berisi 5 string.${hindari()}`,{signal:c.signal,cache:false});
   if(c!==hctl)return;tp.ai[t+'|'+jk]=(Array.isArray(r)?r:[]).map(x=>typeof x==='string'?x:x?.h).filter(Boolean)}
  catch(x){if(c!==hctl)return;recMsg=c.signal.aborted?'':oops(x)}
  hctl=null;hooks()}
@@ -850,14 +882,15 @@ window.__share=async()=>{const t=Droid.shared();if(!t)return;window.__enter?.();
 window.__back=()=>{const d=[...document.querySelectorAll('dialog[open]')].pop();if(d?.id==='meD'&&!prof)return false;if(d){d.close();return true}if(!$('tele').hidden){shut();return true}if(cur){go();return true}if(full){$('all').click();return true}return false};
 addEventListener('visibilitychange',()=>{if(!document.hidden){wpm=Droid.wpm();LS.set('wpm',wpm);if(cur)meter();list()}});
 /* pembaruan */
-let lastChk=0;const chk=m=>{lastChk=Date.now();Droid.check(m)},idle=()=>!cur&&!document.querySelector('dialog[open]')&&$('tele').hidden;
+let lastChk=0,tunda=false;const muat2=()=>{if(tunda&&idle()&&!pendAda()){tunda=false;Droid.reload()}},pendAda=()=>Object.keys(pend).length>0;setInterval(muat2,2000);const chk=m=>{lastChk=Date.now();Droid.check(m)},idle=()=>!cur&&!document.querySelector('dialog[open]')&&$('tele').hidden;
+const cekManual=()=>{toast('Mengecek pembaruan…');chk(true)};tarik(document.querySelector('aside'),$('upP'),()=>scrollY<=0&&document.querySelector('aside').scrollTop<=0&&!cur&&!document.querySelector('dialog[open]'),cekManual,'cek pembaruan');
 $('updC').onclick=()=>{$('setD').close();toast('Mengecek pembaruan…');chk(true)};$('updG').onclick=()=>{if(cur)flush(cur);Droid.install()};
-window.__upd=(s,t,m)=>{const bar=(x,b)=>{$('updT').textContent=x;$('updG').hidden=!b;$('updB').hidden=false};
+window.__upd=(s,t,m)=>{const bar=(x,b)=>{$('updT').textContent=x;$('updG').hidden=!b;$('updB').hidden=false;$('setBtn').classList.add('baru')};if(s==='latest'){$('updB').hidden=true;$('setBtn').classList.remove('baru')}
  if(s==='apk')bar('Ada versi baru. '+t,true);else if(s==='busy')bar(t,false);else if(s==='fail')bar(t,true);
- else if(s==='web'){if(idle())Droid.reload();else toast('Pembaruan tampilan udah siap.','Muat sekarang',()=>{if(cur)flush(cur);Droid.reload()})}
+ else if(s==='web'){if(idle())Droid.reload();else tunda=true,toast('Pembaruan tampilan udah siap.','Muat sekarang',()=>{if(cur)flush(cur);Droid.reload()})}
  else if(m)toast({latest:'Aplikasi lu udah versi terbaru.',none:'Tempat pembaruannya belum aktif.',invalid:'Pembaruannya nggak lolos pemeriksaan keamanan, jadi nggak dipasang.',offline:'Nggak bisa ngecek pembaruan. Cek internet lu.'}[s]||'Gagal ngecek pembaruan.')};
 window.__up=()=>{$('ver').textContent='Versi '+Droid.version();const n=Droid.ready();if(n)toast('Tampilan diperbarui. '+n);chk(false)};
-addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastChk>36e5)chk(false)});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastChk>6e5)chk(false)});
 /* sambungan */
 function loaded(){if(ready)return;ready=true;lock();if(REK)Droid.recClean(JSON.stringify(Object.keys(docs)));for(const id in pend){const d=docs[id],p=pend[id];if(!d||p.diubah<=d.diubah){if(d&&p.isi&&p.isi!==d.isi){const v=[{t:p.diubah,isi:p.isi},...(d.versi||[])].slice(0,20);delete pend[id];edit(id,{versi:v},1)}else delete pend[id]}else{Object.assign(d,p);flush(id)}}LS.set('pend',pend);route();window.__share();window.__up()}
 const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
