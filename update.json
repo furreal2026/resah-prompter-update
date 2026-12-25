@@ -1,10 +1,10 @@
 {
- "web": 25,
+ "web": 26,
  "webNeedsApk": 20,
- "webSha256": "12a6e3890899a261d8b39b56923ebf70a38a9626ae425d6dbfca9e980e941dee",
- "webNote": "Rate card 100 template, Dari cerita gua, Challenge berlencana",
- "apk": 26,
- "apkName": "4.3",
- "apkSha256": "335e519ae9bf6522c4e0b44cc1014dbc81d3c0533e1581a8c283c954efae6287",
- "apkNote": "Rate card 100 template, susun cerita sendiri pakai AI, CTA jadi Penutup, Challenge dengan ceklis tanggal dan lencana"
+ "webSha256": "a8faa98db4b8285b8896d94bcad68733ba15bf9f68981632a53fd1dff88fff71",
+ "webNote": "Halaman depan lebih ringkas: 4 menu sebaris, riwayat naskah kelihatan. Dari cerita gua ada durasi dan pertanyaan.",
+ "apk": 27,
+ "apkName": "Beta",
+ "apkSha256": "64dcdb15cf7ef3040c483e7696c82be81e0465a28154d8de23dedaceb16fb02a",
+ "apkNote": "Ikon baru, pembaruan dicek tiap aplikasi dibuka, tulisan built by Rian, versi Beta."
 }
