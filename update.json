@@ -1,10 +1,10 @@
 {
- "web": 24,
+ "web": 25,
  "webNeedsApk": 20,
- "webSha256": "cf32a03e8e57473394a9bf035c9536ad0a28f165fd796de2d236d5a160d33b8c",
- "webNote": "Tempel naskah dari luar, tutorial singkat, naskah AI lebih bervariasi",
- "apk": 25,
- "apkName": "4.2",
- "apkSha256": "93df734137f1d0c8d86877dca8e5820d794c1dda97db1b78995d2c01c1f790ff",
- "apkNote": "Target video sehari dan seminggu, jam upload dengan pengingat, tempel naskah dari luar, tutorial singkat, naskah AI lebih bervariasi"
+ "webSha256": "12a6e3890899a261d8b39b56923ebf70a38a9626ae425d6dbfca9e980e941dee",
+ "webNote": "Rate card 100 template, Dari cerita gua, Challenge berlencana",
+ "apk": 26,
+ "apkName": "4.3",
+ "apkSha256": "335e519ae9bf6522c4e0b44cc1014dbc81d3c0533e1581a8c283c954efae6287",
+ "apkNote": "Rate card 100 template, susun cerita sendiri pakai AI, CTA jadi Penutup, Challenge dengan ceklis tanggal dan lencana"
 }
