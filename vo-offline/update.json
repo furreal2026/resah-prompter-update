@@ -1,7 +1,7 @@
 {
- "versi": 2,
- "nama": "1.1",
- "ukuran": 13820711,
- "sha256": "222d79e8e212778185e39a8ea08c7fbbd51bff9c0048be65d99ab49abc4319cb",
- "catatan": "VO sudah bisa dibuat. Ditambah tombol dan tarik ke bawah untuk cek pembaruan."
+ "versi": 3,
+ "nama": "1.2",
+ "ukuran": 13824807,
+ "sha256": "6ad7a623762743c1e2a99341a110da1ab6f781a877016a973e51fc9e1fc5ebbd",
+ "catatan": "Intonasi lebih hidup, rekam sambil ngomong bebas, dan hapus VO langsung dari daftar Hasil."
 }
