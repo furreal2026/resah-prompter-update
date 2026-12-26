@@ -1,10 +1,10 @@
 {
- "web": 26,
+ "web": 27,
  "webNeedsApk": 20,
- "webSha256": "a8faa98db4b8285b8896d94bcad68733ba15bf9f68981632a53fd1dff88fff71",
- "webNote": "Halaman depan lebih ringkas: 4 menu sebaris, riwayat naskah kelihatan. Dari cerita gua ada durasi dan pertanyaan.",
- "apk": 27,
+ "webSha256": "a3baf8c64fbe7c24bc5ffe89e72321d4c8f371b58d4f6c477d159e24a4f1145c",
+ "webNote": "Cek naskah: nilai hook, durasi, dan bagian yang sebaiknya dipotong. Cerita yang melebar dikasih saran topik. Tutorial baru dan daftar Fitur lainnya.",
+ "apk": 28,
  "apkName": "Beta",
- "apkSha256": "64dcdb15cf7ef3040c483e7696c82be81e0465a28154d8de23dedaceb16fb02a",
- "apkNote": "Ikon baru, pembaruan dicek tiap aplikasi dibuka, tulisan built by Rian, versi Beta."
+ "apkSha256": "880d774c8935b2c4ff1a01451eaf8ba73255c96a171b7e1f23983d22308b1c88",
+ "apkNote": "Pengingat jam 18.00 kalau seharian belum buka aplikasi. Bisa dimatikan di Setelan."
 }
