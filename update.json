@@ -1,10 +1,10 @@
 {
- "web": 27,
+ "web": 28,
  "webNeedsApk": 20,
- "webSha256": "a3baf8c64fbe7c24bc5ffe89e72321d4c8f371b58d4f6c477d159e24a4f1145c",
- "webNote": "Cek naskah: nilai hook, durasi, dan bagian yang sebaiknya dipotong. Cerita yang melebar dikasih saran topik. Tutorial baru dan daftar Fitur lainnya.",
- "apk": 28,
+ "webSha256": "9742e26ae9306a5190ab2e4a4c6524560bb6c6b84941bcd629a9ad6b0a0b01c3",
+ "webNote": "Baru: pilihan teknik nulis, porsi cerita, atur kecepatan dan huruf pas rekam suara.",
+ "apk": 29,
  "apkName": "Beta",
- "apkSha256": "880d774c8935b2c4ff1a01451eaf8ba73255c96a171b7e1f23983d22308b1c88",
- "apkNote": "Pengingat jam 18.00 kalau seharian belum buka aplikasi. Bisa dimatikan di Setelan."
+ "apkSha256": "b39628717a96c0638b40645af4240e170bb0c02a7ab3ac925f1b9e4a614f5630",
+ "apkNote": "Baru: rekam suara bisa dijeda, teks melayang bisa diputar buat rekam 16:9, plus teknik nulis."
 }
