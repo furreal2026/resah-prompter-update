@@ -1,10 +1,10 @@
 {
- "web": 28,
+ "web": 29,
  "webNeedsApk": 20,
- "webSha256": "9742e26ae9306a5190ab2e4a4c6524560bb6c6b84941bcd629a9ad6b0a0b01c3",
- "webNote": "Baru: pilihan teknik nulis, porsi cerita, atur kecepatan dan huruf pas rekam suara.",
- "apk": 29,
+ "webSha256": "6b1132eaf628c5f23cabca94332a9abc976ad1b00285c4767fe19fc69dbc4e47",
+ "webNote": "Baru: 3 teknik nulis, Saran Ngawur, Bukan A Bukan B, dan Buka Tutup Penasaran.",
+ "apk": 30,
  "apkName": "Beta",
- "apkSha256": "b39628717a96c0638b40645af4240e170bb0c02a7ab3ac925f1b9e4a614f5630",
- "apkNote": "Baru: rekam suara bisa dijeda, teks melayang bisa diputar buat rekam 16:9, plus teknik nulis."
+ "apkSha256": "2c13d9844de11f748db1462b9025da376aa3b234c82e3cd48a9422f0fa37e8c6",
+ "apkNote": "Baru: teks melayang bisa diubah lebar dan tingginya, plus 3 teknik nulis."
 }
