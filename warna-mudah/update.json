@@ -1,6 +1,6 @@
 {
- "versionCode": 8,
- "versionName": "1.7",
- "catatan": "Judul, musik dan SFX, hapus latar dan kroma, CC anti kresek, potongan video bersih.",
- "sha256": "6d2ee6d23e88a084a9c3251463d24e42993b9442cbd38ca46f5949c791e86a8b"
+  "versionCode": 9,
+  "versionName": "1.8",
+  "catatan": "Halaman proyek, bagi dan hapus bagian tengah, atur kecepatan, pengurang bising, ganti rasio (9:16, 1:1, dan lainnya), dan ukuran tempelan yang halus.",
+  "sha256": "3f4aa691c600181bc11eb7bd3d1e891ddbd4ab85cff8915f9e0347cb74dc739a"
 }
