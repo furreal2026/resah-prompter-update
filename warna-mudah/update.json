@@ -1,6 +1,6 @@
 {
-  "versionCode": 14,
-  "versionName": "1.13",
-  "catatan": "Nama baru: Ngedit Mudah. Tombol + buat nambah video atau foto utama, waktu dan pemotongan CC lebih pas, redam bising pindah ke Volume.",
-  "sha256": "d5960a451718fab27298068a19306891dc68a8d8470d4ab0d3b36738b12eca48"
+  "versionCode": 15,
+  "versionName": "1.14",
+  "catatan": "Masking buat video dan overlay, tombol Hapus semua CC, dan animasi CC yang lebih halus di preview.",
+  "sha256": "cbf5779605cb9466d55598bd244313f1c4dc531664863f7755ff85f17926b26f"
 }
