@@ -1,6 +1,6 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
-  "catatan": "Halaman proyek, bagi dan hapus bagian tengah, atur kecepatan, pengurang bising, ganti rasio (9:16, 1:1, dan lainnya), dan ukuran tempelan yang halus.",
-  "sha256": "3f4aa691c600181bc11eb7bd3d1e891ddbd4ab85cff8915f9e0347cb74dc739a"
+  "versionCode": 10,
+  "versionName": "1.9",
+  "catatan": "Teks dengan template, font, dan efek. Titik gerak, overlay berlapis, 5 efek video, potong ukuran, volume, duplikat, dan peredam kresek yang jauh lebih kuat.",
+  "sha256": "1bb49f4849da41ca4942cb1abddf843c016300c32cbd8f9484c0a2dd00cb385a"
 }
