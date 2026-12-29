@@ -1,6 +1,6 @@
 {
-  "versionCode": 13,
-  "versionName": "1.12",
-  "catatan": "Buang jeda otomatis, 20 animasi teks, transisi, template proyek, urungkan semua perubahan, dan gerakan yang lebih halus.",
-  "sha256": "66e3292696ac8939a414771e83bc426358da564b3eab2fc9faf8e9cce847b66c"
+  "versionCode": 14,
+  "versionName": "1.13",
+  "catatan": "Nama baru: Ngedit Mudah. Tombol + buat nambah video atau foto utama, waktu dan pemotongan CC lebih pas, redam bising pindah ke Volume.",
+  "sha256": "d5960a451718fab27298068a19306891dc68a8d8470d4ab0d3b36738b12eca48"
 }
