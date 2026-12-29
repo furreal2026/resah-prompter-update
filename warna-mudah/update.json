@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "1.11",
-  "catatan": "Toolbar sendiri buat video, overlay, dan teks. Toolbar utama lebih ringkas, dan ada tombol Cek update di halaman awal.",
-  "sha256": "ec50fc44689477420d8f85c67e3a724eaa31751dc84815f9ecb4c6d90625b6d0"
+  "versionCode": 13,
+  "versionName": "1.12",
+  "catatan": "Buang jeda otomatis, 20 animasi teks, transisi, template proyek, urungkan semua perubahan, dan gerakan yang lebih halus.",
+  "sha256": "66e3292696ac8939a414771e83bc426358da564b3eab2fc9faf8e9cce847b66c"
 }
