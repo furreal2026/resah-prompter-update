@@ -4,6 +4,7 @@ Berkas yang dibaca aplikasi Ngonten Mudah untuk memperbarui dirinya. Jangan diub
 
 - `topik.json`: daftar Hot Topics TikTok dan Instagram. Boleh diperbarui tanpa tanda tangan.
 - `index.html`: tampilan aplikasi.
-- `Resah-Prompter.apk`: aplikasi versi terbaru.
+- `Ngonten-Mudah.apk`: aplikasi versi terbaru, buat diunduh.
+- `Resah-Prompter.apk`: isi yang sama persis dengan nama lama. Jangan dihapus, aplikasi yang sudah terpasang mengambil pembaruan dari sini.
 
 Dibuat oleh Rian Muhamad.
