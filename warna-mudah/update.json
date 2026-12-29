@@ -1,6 +1,6 @@
 {
-  "versionCode": 16,
-  "versionName": "1.15",
-  "catatan": "Suara hasil simpanan nggak pecah lagi. Baru: masking orang otomatis, tukar video utama dan overlay, potong lewat teks, zoom otomatis, cover, garis aman, filter Ala Oppenheimer dan Malam Biru, filter buat overlay, dan baris efek di garis waktu.",
-  "sha256": "7102095d02b5f5e9a9647b254153ebe2e795ad971b0dab702a6275e4cd8c06cf"
+  "versionCode": 17,
+  "versionName": "1.16",
+  "catatan": "Efek jadi balok sendiri di garis waktu: bisa digeser, dibagi, dan nempel dari detik 0. Redam bising langsung kedengeran di preview. Ratain suara omongan, ada di Volume. Tahan potongan video buat mindahin urutannya, atau tekan Ke depan. Masking bisa gerak pakai tombol titik gerak.",
+  "sha256": "cbc9e6e7fbb2a62792e1cfd2f754547a6a37513cdab41f5de9df43a140b50955"
 }
