@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "1.14",
-  "catatan": "Masking buat video dan overlay, tombol Hapus semua CC, dan animasi CC yang lebih halus di preview.",
-  "sha256": "cbf5779605cb9466d55598bd244313f1c4dc531664863f7755ff85f17926b26f"
+  "versionCode": 16,
+  "versionName": "1.15",
+  "catatan": "Suara hasil simpanan nggak pecah lagi. Baru: masking orang otomatis, tukar video utama dan overlay, potong lewat teks, zoom otomatis, cover, garis aman, filter Ala Oppenheimer dan Malam Biru, filter buat overlay, dan baris efek di garis waktu.",
+  "sha256": "7102095d02b5f5e9a9647b254153ebe2e795ad971b0dab702a6275e4cd8c06cf"
 }
