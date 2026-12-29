@@ -1,6 +1,6 @@
 {
- "versionCode": 6,
- "versionName": "1.5",
- "catatan": "Tampilan editor baru dan CC otomatis dari suara video.",
- "sha256": "43203d11a1bd8a90fd6c5afe762ceee05de798a08aae681d14aa9830d9aabba8"
+ "versionCode": 7,
+ "versionName": "1.6",
+ "catatan": "CC offline dari suara video, tanpa kunci. Tombol yang kepotong udah dibenerin.",
+ "sha256": "6d478bc9787d929e310dacebb3b3fc70605cd76700a6859ca759c6182239d282"
 }
