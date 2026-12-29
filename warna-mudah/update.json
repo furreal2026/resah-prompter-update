@@ -1,6 +1,6 @@
 {
- "versionCode": 7,
- "versionName": "1.6",
- "catatan": "CC offline dari suara video, tanpa kunci. Tombol yang kepotong udah dibenerin.",
- "sha256": "6d478bc9787d929e310dacebb3b3fc70605cd76700a6859ca759c6182239d282"
+ "versionCode": 8,
+ "versionName": "1.7",
+ "catatan": "Judul, musik dan SFX, hapus latar dan kroma, CC anti kresek, potongan video bersih.",
+ "sha256": "6d2ee6d23e88a084a9c3251463d24e42993b9442cbd38ca46f5949c791e86a8b"
 }
