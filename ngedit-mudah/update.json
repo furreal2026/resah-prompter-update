@@ -1,6 +1,6 @@
 {
-  "versionCode": 22,
-  "versionName": "2.1",
-  "catatan": "CC bisa diedit satuan atau semua sekaligus. Garis waktu ikut geser pas balok ditarik ke pinggir. Video utama bisa dihapus sampai kosong. Musik bisa diambil dari video. Ada tombol + Musik dan ikon tiap baris di garis waktu, dan ketuk bagian hitam di kiri buat balik ke alat utama.",
-  "sha256": "bf6fe5cbce822b4a27988a3658eb999694b5f547f65ba912e385a9a2c9b36628"
+  "versionCode": 24,
+  "versionName": "2.3",
+  "catatan": "Garis waktu sekarang per kategori: ketuk satu balok, kategorinya kebuka. Filter dan efek bisa banyak, musik dan SFX bisa ditumpuk dan barisnya dipisah. Balok CC bisa dipisah, diduplikat, digeser, dan dipanjangin. Musik bisa dipotong dari depan dan belakang. Overlay bisa dipotong bebas. Ikon kiri ada tanda + buat nambah.",
+  "sha256": "6a748dbe2f5ee82068e0ddba2ad4e1222cb0c5db748e8cbe510013ece5c6734d"
 }
