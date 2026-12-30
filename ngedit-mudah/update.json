@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "2.3",
-  "catatan": "Garis waktu sekarang per kategori: ketuk satu balok, kategorinya kebuka. Filter dan efek bisa banyak, musik dan SFX bisa ditumpuk dan barisnya dipisah. Balok CC bisa dipisah, diduplikat, digeser, dan dipanjangin. Musik bisa dipotong dari depan dan belakang. Overlay bisa dipotong bebas. Ikon kiri ada tanda + buat nambah.",
-  "sha256": "6a748dbe2f5ee82068e0ddba2ad4e1222cb0c5db748e8cbe510013ece5c6734d"
+  "versionCode": 26,
+  "versionName": "2.5",
+  "catatan": "Edit otomatis: tekan Simpan, pilih Edit otomatis, nanti ditambahin kartu penjelasan beranimasi, CC, dan transisi dari omongan lu. Kartunya juga bisa diisi sendiri lewat tombol Kartu. Letaknya ngikutin rasio video. Ada tombol Track muka yang bisa dinyalain dan dimatiin. Potongan kepala di efek belakang kepala lebih rapi.",
+  "sha256": "fdec441ef4b923ccc75cd75e52c1ed616715727226782f52d0c732ea56d62b21"
 }
