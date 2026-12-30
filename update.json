@@ -1,10 +1,10 @@
 {
- "web": 29,
+ "web": 30,
  "webNeedsApk": 20,
- "webSha256": "6b1132eaf628c5f23cabca94332a9abc976ad1b00285c4767fe19fc69dbc4e47",
- "webNote": "Baru: 3 teknik nulis, Saran Ngawur, Bukan A Bukan B, dan Buka Tutup Penasaran.",
- "apk": 30,
+ "webSha256": "b2d8245c50c86b09471490ef67c1e119f6d42b2efbf37da12709f94a20a1d58f",
+ "webNote": "Pilih bahasa naskah di profil: gue/lu, gua/lu, atau aku/kamu.",
+ "apk": 31,
  "apkName": "Beta",
- "apkSha256": "2c13d9844de11f748db1462b9025da376aa3b234c82e3cd48a9422f0fa37e8c6",
- "apkNote": "Baru: teks melayang bisa diubah lebar dan tingginya, plus 3 teknik nulis."
+ "apkSha256": "8541e28a370352df60c425b2c9ec69f8becd77e20f1bb4072b2be44cb1d77441",
+ "apkNote": "Pengaman aplikasi diperketat, dan bahasa naskah bisa dipilih di profil."
 }
