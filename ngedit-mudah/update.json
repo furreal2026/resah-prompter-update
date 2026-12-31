@@ -1,6 +1,6 @@
 {
-  "versionCode": 26,
-  "versionName": "2.5",
-  "catatan": "Edit otomatis: tekan Simpan, pilih Edit otomatis, nanti ditambahin kartu penjelasan beranimasi, CC, dan transisi dari omongan lu. Kartunya juga bisa diisi sendiri lewat tombol Kartu. Letaknya ngikutin rasio video. Ada tombol Track muka yang bisa dinyalain dan dimatiin. Potongan kepala di efek belakang kepala lebih rapi.",
-  "sha256": "fdec441ef4b923ccc75cd75e52c1ed616715727226782f52d0c732ea56d62b21"
+  "versionCode": 28,
+  "versionName": "2.7",
+  "catatan": "Zoom dan titik gerak sekarang per potongan, jadi potongan lain nggak ikut. Cubit dan geser video juga per potongan. Tombol baru Gerakan: zoom pelan, zoom cepat, dan geser sekali ketuk. Tombol baru Salin ke: ukuran atau gerakan disalin ke potongan lain. Tombol + pindah ke belakang potongan terakhir. Cek update lebih cepat kebaca.",
+  "sha256": "17a83dadb62b2aa864effe0f75b4cc57f8597d2903e336ee8cbd4c676934e0bf"
 }
