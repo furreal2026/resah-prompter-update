@@ -1,6 +1,6 @@
 {
-  "versionCode": 28,
-  "versionName": "2.7",
-  "catatan": "Zoom dan titik gerak sekarang per potongan, jadi potongan lain nggak ikut. Cubit dan geser video juga per potongan. Tombol baru Gerakan: zoom pelan, zoom cepat, dan geser sekali ketuk. Tombol baru Salin ke: ukuran atau gerakan disalin ke potongan lain. Tombol + pindah ke belakang potongan terakhir. Cek update lebih cepat kebaca.",
-  "sha256": "17a83dadb62b2aa864effe0f75b4cc57f8597d2903e336ee8cbd4c676934e0bf"
+  "versionCode": 30,
+  "versionName": "2.9",
+  "catatan": "Video baru mulai polos, nggak ada filter, gaya, atau teks yang nempel sendiri. Pilihan Tanpa filter paling kiri di Warna dan Filter. Pengatur Kecerahan baru di Warna: kiri lebih gelap, kanan lebih terang.",
+  "sha256": "016bd80a05242f5a1e514c29ec1e154a30cf4d2056be52722121f2c18911b50f"
 }
