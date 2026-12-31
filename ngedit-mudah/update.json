@@ -1,6 +1,6 @@
 {
-  "versionCode": 30,
-  "versionName": "2.9",
-  "catatan": "Video baru mulai polos, nggak ada filter, gaya, atau teks yang nempel sendiri. Pilihan Tanpa filter paling kiri di Warna dan Filter. Pengatur Kecerahan baru di Warna: kiri lebih gelap, kanan lebih terang.",
-  "sha256": "016bd80a05242f5a1e514c29ec1e154a30cf4d2056be52722121f2c18911b50f"
+  "versionCode": 31,
+  "versionName": "2.9.1",
+  "catatan": "Video HDR nggak kelewat terang lagi, warnanya sekarang mendekati aslinya. Proyek lama yang videonya HDR ikut berubah, jadi cek lagi warnanya sebelum disimpan.",
+  "sha256": "b57fda8d75e4ec6e16aed7afa1d6deda2a5df84e4e2c7dbf1847e1dcbfe6b8eb"
 }
