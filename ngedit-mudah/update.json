@@ -1,6 +1,6 @@
 {
-  "versionCode": 31,
-  "versionName": "2.9.1",
-  "catatan": "Video HDR nggak kelewat terang lagi, warnanya sekarang mendekati aslinya. Proyek lama yang videonya HDR ikut berubah, jadi cek lagi warnanya sebelum disimpan.",
-  "sha256": "b57fda8d75e4ec6e16aed7afa1d6deda2a5df84e4e2c7dbf1847e1dcbfe6b8eb"
+  "versionCode": 32,
+  "versionName": "2.9.2",
+  "catatan": "Tombol + video, overlay, dan Ambil dari video sekarang langsung buka galeri. Di + video bisa pilih sampai 50 sekaligus.",
+  "sha256": "22c118bd6d6766982327663b90e1ac27b2b92589a074c41131e512ae64c634ca"
 }
